@@ -135,26 +135,27 @@ export default function Header() {
   ];
 
   return (
-    <header className={headerClass}>
-      <div className="flex items-center justify-between gap-4">
-        <a
-          className="relative z-[60] flex items-center group shrink-0"
-          aria-label="Scudo home"
-          href="/"
-        >
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="size-10 sm:size-11 lg:size-12 rounded-xl bg-white/95 p-1 shadow-md transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
-              <img
-                alt="Scudo Logo"
-                fetchPriority="high"
-                loading="eager"
-                width={48}
-                height={48}
-                decoding="async"
-                className="size-full object-contain"
-                src="/assets/media/scudo-logo.png"
-              />
-            </div>
+    <>
+      <header className={headerClass}>
+        <div className="flex items-center justify-between gap-4">
+          <a
+            className="relative z-[60] flex items-center group shrink-0"
+            aria-label="Scudo home"
+            href="/"
+          >
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-xl bg-white/95 p-1 shadow-md overflow-hidden transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
+                <img
+                  alt="Scudo Logo"
+                  fetchPriority="high"
+                  loading="eager"
+                  width={48}
+                  height={48}
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                  src="/assets/media/scudo-logo.png"
+                />
+              </div>
             <div className="flex flex-col">
               <span className="font-heading text-xl sm:text-2xl lg:text-[1.45vw] font-bold tracking-tight text-white leading-tight">
                 Scudo
@@ -240,9 +241,10 @@ export default function Header() {
             </span>
           </button>
         </div>
-      </div>
+        </div>
+      </header>
 
-      {/* Fullscreen Mobile Drawer */}
+      {/* Fullscreen Mobile Drawer (sibling outside <header> so transform/backdrop-blur never clips fixed positioning) */}
       <div
         ref={drawerRef}
         style={{
@@ -250,7 +252,7 @@ export default function Header() {
           visibility: "hidden",
           opacity: 0,
         }}
-        className="fixed inset-0 z-50 lg:hidden h-dvh bg-[#050C0C] px-6 sm:px-10 pb-8 pt-24 overflow-y-auto"
+        className="fixed inset-0 z-40 lg:hidden h-dvh w-full bg-[#050C0C] px-6 sm:px-10 pb-8 pt-24 overflow-y-auto"
       >
         <nav className="flex min-h-full flex-col justify-between gap-8">
           <div className="flex flex-col gap-3 sm:gap-4">
@@ -304,6 +306,6 @@ export default function Header() {
           </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

@@ -40,13 +40,13 @@ export default function Cta() {
     >
       <div className="mx-auto max-w-4xl space-y-6">
         <div className="flex flex-col items-center gap-4">
-          <div className="size-16 rounded-2xl bg-white p-2 shadow-md border border-[#DCE6E4] flex items-center justify-center">
+          <div className="w-16 h-16 rounded-2xl bg-white p-2 shadow-md border border-[#DCE6E4] flex items-center justify-center overflow-hidden">
             <img
               src="/assets/media/scudo-logo.png"
               alt="Scudo Logo"
               width={64}
               height={64}
-              className="size-full object-contain"
+              className="w-full h-full object-contain"
             />
           </div>
           <span className="inline-flex items-center gap-2 rounded-full bg-[#E2F3F1] dark:bg-emerald-950/60 border border-[#2D8B8B]/30 dark:border-emerald-500/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1A4F4F] dark:text-emerald-300">

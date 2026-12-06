@@ -138,17 +138,19 @@ export default function Stats() {
       ref={sectionRef}
       className="relative min-h-[75vh] lg:h-screen w-full overflow-hidden bg-black text-white flex items-center"
     >
-      <img
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        width={2400}
-        height={1600}
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover"
-        style={{ color: "transparent" }}
-        src="/assets/media/trust.1duiqfdptb6qh.webp"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={2400}
+          height={1600}
+          decoding="async"
+          className="h-full w-full scale-110 object-cover"
+          style={{ color: "transparent" }}
+          src="/assets/media/trust.1duiqfdptb6qh.webp"
+        />
+      </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 flex h-full w-full items-center justify-center px-5 sm:px-8 lg:px-[8vw] py-14 lg:py-8">

@@ -113,13 +113,13 @@ export default function ComparePage() {
       <header className="sticky top-0 z-50 bg-white/90 dark:bg-[#070F0F]/90 backdrop-blur-md border-b border-[#DCE6E4] dark:border-emerald-500/20 px-4 sm:px-6 py-3.5 transition-colors duration-500">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="size-10 shrink-0 rounded-xl bg-white p-1 shadow-sm border border-[#DCE6E4] flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-white p-1 shadow-sm border border-[#DCE6E4] flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
               <img
                 src="/assets/media/scudo-logo.png"
                 alt="Scudo Logo"
                 width={42}
                 height={42}
-                className="size-full object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col">

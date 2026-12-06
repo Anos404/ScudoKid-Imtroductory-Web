@@ -61,13 +61,13 @@ export default function ApkDownloadModal({ isOpen, onClose }: ApkDownloadModalPr
           </button>
 
           <div className="flex items-center gap-4 pr-8">
-            <div className="size-14 shrink-0 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center">
+            <div className="w-14 h-14 shrink-0 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden">
               <img
                 src="/assets/media/scudo-logo.png"
                 alt="Scudo Logo"
                 width={56}
                 height={56}
-                className="size-full object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
             <div>

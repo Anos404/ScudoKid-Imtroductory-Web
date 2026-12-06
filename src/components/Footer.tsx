@@ -72,14 +72,14 @@ export default function Footer() {
               }}
               className="flex items-center gap-3.5"
             >
-              <div className="size-13 sm:size-14 rounded-2xl bg-white/95 p-1.5 shadow-md flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 p-1.5 shadow-md flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 hover:scale-105">
                 <img
                   alt="Scudo Logo"
                   loading="lazy"
                   width={56}
                   height={56}
                   decoding="async"
-                  className="size-full object-contain"
+                  className="w-full h-full object-contain"
                   src="/assets/media/scudo-logo.png"
                 />
               </div>
