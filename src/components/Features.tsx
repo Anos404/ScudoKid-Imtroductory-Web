@@ -20,62 +20,62 @@ interface FeatureCardData {
 const CARDS: FeatureCardData[] = [
   {
     id: 1,
-    title: "AI Behavior & Risk Engine",
+    title: "AI Behavior & Anomaly Engine",
     description:
-      "Continuous behavioral telemetry evaluation producing real-time Low, Medium, and High risk classifications with 7-day and 30-day predictive trends.",
+      "Continuous behavioral telemetry evaluation for children, women, and seniors—producing Low, Medium, and High risk classifications with 7-day and 30-day predictive trends.",
     items: [
       { icon: "/assets/media/system.1ljjyh27kp9zx.svg", label: "Isolation Forest ML" },
-      { icon: "/assets/media/energy.3mpiysm5ns4jp.svg", label: "0–100 Addiction Score" },
-      { icon: "/assets/media/property.0y95hmeo9n5f-.svg", label: "Risk Classification" },
+      { icon: "/assets/media/energy.3mpiysm5ns4jp.svg", label: "0–100 Wellness & Risk" },
+      { icon: "/assets/media/property.0y95hmeo9n5f-.svg", label: "Deviation Alerts (>2σ)" },
       { icon: "/assets/media/home.1e0bnzohlcyhs.svg", label: "Natural Language AI" },
     ],
   },
   {
     id: 2,
+    title: "Women's Safety & Rapid SOS",
+    description:
+      "Built for safe daily commutes and solo travel. One-tap silent or audible SOS broadcasts high-precision GPS, live audio/video check-in, and Twilio SMS to trusted guardians in under 45 seconds.",
+    items: [
+      { icon: "/assets/media/priority.25ha3b0f2gwif.svg", label: "< 45s SOS + Twilio SMS" },
+      { icon: "/assets/media/safety.3hh0dlt0zo116.svg", label: "Safe Commute Corridors" },
+      { icon: "/assets/media/dev-api.124sc8_i0wupz.svg", label: "WebRTC Video & Voice" },
+      { icon: "/assets/media/personnel-ass.3ngq7ekvlqbv9.svg", label: "Trusted Circle Alerts" },
+    ],
+  },
+  {
+    id: 3,
+    title: "Old Age & Senior Care",
+    description:
+      "Proactive elder protection that respects independence. Detects prolonged device inactivity or sudden routine shifts, guards against wandering outside safe zones, and offers one-tap caregiver dialing.",
+    items: [
+      { icon: "/assets/media/service-schedule.43kag2h2c_iwe.svg", label: "Inactivity & Fall Signals" },
+      { icon: "/assets/media/property.0y95hmeo9n5f-.svg", label: "Wandering Geo-Fences" },
+      { icon: "/assets/media/service-history.3n7_yamh0i5pn.svg", label: "Daily Routine Check-Ins" },
+      { icon: "/assets/media/professionals.26noz0r-sqeot.svg", label: "Caregiver Escalation" },
+    ],
+  },
+  {
+    id: 4,
     title: "Real-Time Geo-Fencing",
     description:
-      "Parents draw interactive safe zones on Google Maps. The backend uses the Haversine formula to validate GPS telemetry and send instant breach alerts within 45 seconds.",
+      "Guardians draw interactive safe zones and commute corridors on Google Maps. Haversine GPS validation checks live coordinates and fires instant breach alerts within 45 seconds.",
     items: [
       { icon: "/assets/media/property.0y95hmeo9n5f-.svg", label: "Live GPS Telemetry" },
-      { icon: "/assets/media/safety.3hh0dlt0zo116.svg", label: "Interactive Safe Zones" },
+      { icon: "/assets/media/safety.3hh0dlt0zo116.svg", label: "School, Work & Home Zones" },
       { icon: "/assets/media/priority.25ha3b0f2gwif.svg", label: "< 45s Breach Alerts" },
       { icon: "/assets/media/service-history.3n7_yamh0i5pn.svg", label: "Encrypted Route History" },
     ],
   },
   {
-    id: 3,
-    title: "Smart Web & App Filtering",
-    description:
-      "Category-based blocking for adult, gambling, and dangerous content, paired with non-punitive notices that explain rules transparently to children.",
-    items: [
-      { icon: "/assets/media/safety.3hh0dlt0zo116.svg", label: "Adult Content Auto-Filter" },
-      { icon: "/assets/media/system.1ljjyh27kp9zx.svg", label: "Custom Allow / Block" },
-      { icon: "/assets/media/service-record.2mydt4w_cs4c-.svg", label: "Browsing History Audit" },
-      { icon: "/assets/media/experts.1dw-q85wy5pb_.svg", label: "Transparent Notices" },
-    ],
-  },
-  {
-    id: 4,
-    title: "Family Hub & Emergency SOS",
-    description:
-      "Seamless family connection with end-to-end encrypted messaging, WebRTC audio/video calling, and an instant one-tap emergency SOS broadcast.",
-    items: [
-      { icon: "/assets/media/priority.25ha3b0f2gwif.svg", label: "One-Tap SOS Siren" },
-      { icon: "/assets/media/personnel-ass.3ngq7ekvlqbv9.svg", label: "Socket.io Family Chat" },
-      { icon: "/assets/media/dev-api.124sc8_i0wupz.svg", label: "WebRTC Video & Voice" },
-      { icon: "/assets/media/professionals.26noz0r-sqeot.svg", label: "Co-Parent Management" },
-    ],
-  },
-  {
     id: 5,
-    title: "AI Reward & Positive Habits",
+    title: "Child Wellness & Positive Habits",
     description:
-      "Transforming parental control from adversarial restriction into positive reinforcement—unlocking reward mini-games when daily targets are met.",
+      "Category-based web & app filtering paired with transparent notices and positive reinforcement—unlocking reward mini-games when children meet healthy screen and sleep targets.",
     items: [
       { icon: "/assets/media/energy.3mpiysm5ns4jp.svg", label: "Healthy Habit Streaks" },
       { icon: "/assets/media/cloud.3sharn5600nmt.svg", label: "Flappy Bird & Tic-Tac-Toe" },
-      { icon: "/assets/media/service-schedule.43kag2h2c_iwe.svg", label: "Bedtime Automation" },
-      { icon: "/assets/media/book-service.1n8g1qif9waan.svg", label: "Parent Approval Flow" },
+      { icon: "/assets/media/safety.3hh0dlt0zo116.svg", label: "Smart Content Filtering" },
+      { icon: "/assets/media/book-service.1n8g1qif9waan.svg", label: "Guardian Approval Flow" },
     ],
   },
 ];
@@ -92,7 +92,6 @@ export default function Features() {
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      // Header text fades
       [headingRef.current, paragraphRef.current].forEach((el) => {
         if (!el) return;
         gsap.fromTo(
@@ -114,80 +113,96 @@ export default function Features() {
 
       const pinWrapper = pinWrapperRef.current;
       const cards = cardRefs.current.filter(Boolean);
-
       if (!pinWrapper || !cards.length || isReduced) return;
 
-      const getTabOffset = () => (window.innerWidth <= 768 ? 16 : 26);
+      const mm = gsap.matchMedia();
 
-      // Card 0 is in place
-      gsap.set(cards[0], { yPercent: 0, y: 0, scale: 1, opacity: 1 });
+      // Pinned deck only on tablet/desktop (>= 768px) so mobile stays cleanly scrollable
+      mm.add("(min-width: 768px)", () => {
+        const getTabOffset = () => (window.innerWidth <= 1025 ? 20 : 26);
 
-      // Cards 1..4 start offscreen below the deck and fully hidden
-      cards.slice(1).forEach((card) => {
-        gsap.set(card, {
-          yPercent: 100,
-          y: 0,
-          scale: 1,
-          opacity: 0,
-        });
-      });
+        gsap.set(cards[0], { yPercent: 0, y: 0, scale: 1, opacity: 1 });
 
-      const tl = gsap.timeline();
-
-      // Transitions for cards 1 to 4
-      cards.slice(1).forEach((card, idx) => {
-        const step = idx; // 0, 1, 2, 3
-        const targetStackY = (step + 1) * getTabOffset();
-
-        // Card slides up from below and settles into the stacked deck
-        tl.fromTo(
-          card,
-          {
+        cards.slice(1).forEach((card) => {
+          gsap.set(card, {
             yPercent: 100,
             y: 0,
+            scale: 1,
             opacity: 0,
-          },
-          {
-            yPercent: 0,
-            y: targetStackY,
-            opacity: 1,
-            ease: "power1.out",
-            duration: 1,
-          },
-          step
-        );
+          });
+        });
 
-        // Previous cards scale down slightly to create deck depth
-        for (let prev = 0; prev <= step; prev++) {
-          tl.to(
-            cards[prev],
+        const tl = gsap.timeline();
+
+        cards.slice(1).forEach((card, idx) => {
+          const step = idx;
+          const targetStackY = (step + 1) * getTabOffset();
+
+          tl.fromTo(
+            card,
+            { yPercent: 100, y: 0, opacity: 0 },
             {
-              scale: 1 - (step + 1 - prev) * 0.018,
-              ease: "none",
+              yPercent: 0,
+              y: targetStackY,
+              opacity: 1,
+              ease: "power1.out",
               duration: 1,
             },
             step
           );
-        }
+
+          for (let prev = 0; prev <= step; prev++) {
+            tl.to(
+              cards[prev],
+              {
+                scale: 1 - (step + 1 - prev) * 0.018,
+                ease: "none",
+                duration: 1,
+              },
+              step
+            );
+          }
+        });
+
+        ScrollTrigger.create({
+          trigger: pinWrapper,
+          start: "top 85px",
+          end: () => `+=${(cards.length - 1) * 520}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.3,
+          animation: tl,
+          invalidateOnRefresh: true,
+        });
+
+        const refreshTimeout = setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 150);
+
+        return () => clearTimeout(refreshTimeout);
       });
 
-      // Pin the cards wrapper cleanly with ScrollTrigger
-      ScrollTrigger.create({
-        trigger: pinWrapper,
-        start: "top 85px", // Pins 85px from top of viewport, cleanly below fixed header
-        end: () => `+=${(cards.length - 1) * 550}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.3,
-        animation: tl,
-        invalidateOnRefresh: true,
+      // Clean mobile entrance without pinning
+      mm.add("(max-width: 767px)", () => {
+        cards.forEach((card) => {
+          gsap.set(card, { clearProps: "transform,opacity" });
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        });
       });
-
-      const refreshTimeout = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
-
-      return () => clearTimeout(refreshTimeout);
     }, sectionRef);
 
     return () => {
@@ -196,31 +211,35 @@ export default function Features() {
   }, []);
 
   return (
-    <section id="features" ref={sectionRef} className="kyntra-container w-full bg-white dark:bg-[#070F0F] text-black dark:text-white !pb-0 !mb-0 transition-colors duration-500">
+    <section
+      id="features"
+      ref={sectionRef}
+      className="kyntra-container w-full bg-white dark:bg-[#070F0F] text-black dark:text-white !pb-8 md:!pb-0 !mb-0 transition-colors duration-500"
+    >
       <div className="mx-auto pb-0 max-w-400">
-        <div className="max-w-[46vw] max-[1025px]:max-w-full">
+        <div className="max-w-full lg:max-w-[50vw]">
           <h2
             ref={headingRef}
             className="font-heading leading-[1.12] font-normal tracking-[-0.02em] text-black dark:text-white opacity-0"
           >
-            Comprehensive Child Safety Architecture
+            Comprehensive Multi-Generational Safety Architecture
           </h2>
 
           <p
             ref={paragraphRef}
-            className="text-24 max-[1025px]:pb-[7vh] mt-[1.6vw] max-[1025px]:mt-[6vw] max-w-[32vw] tracking-wide leading-normal text-black/80 dark:text-slate-300 max-[1025px]:max-w-full opacity-0"
+            className="text-24 mt-4 lg:mt-[1.6vw] pb-6 md:pb-4 max-w-full lg:max-w-[38vw] tracking-wide leading-normal text-black/80 dark:text-slate-300 opacity-0"
           >
-            The more ScudoKid understands your child&apos;s digital rhythm, the more effectively it shields them from online hazards and screen addiction.
+            From children&apos;s digital wellness to women&apos;s personal security and elderly care monitoring, Scudo adapts its AI telemetry to protect every member of your family.
           </p>
         </div>
       </div>
 
-      {/* Pinned Stacking Cards Deck */}
+      {/* Pinned Stacking Cards Deck (Desktop/Tablet) & Clean Vertical Stack (Mobile) */}
       <div
         ref={pinWrapperRef}
-        className="relative z-10 w-full mt-8 pb-12 motion-reduce:pb-0 bg-white dark:bg-[#070F0F] transition-colors duration-500"
+        className="relative z-10 w-full mt-4 md:mt-8 pb-6 md:pb-12 motion-reduce:pb-0 bg-white dark:bg-[#070F0F] transition-colors duration-500"
       >
-        <div className="relative mx-auto h-[480px] max-[1440px]:h-[450px] max-[1025px]:h-[68vh] max-md:h-[78vh] w-full max-w-400 motion-reduce:h-fit">
+        <div className="relative mx-auto flex flex-col gap-5 md:block md:h-[520px] lg:h-[500px] w-full max-w-400 motion-reduce:h-fit">
           {CARDS.map((card, idx) => (
             <div
               key={card.id}
@@ -233,36 +252,32 @@ export default function Features() {
                 transformOrigin: "top center",
                 willChange: "transform, opacity",
               }}
-              className="absolute inset-x-0 top-0 flex h-[380px] max-[1440px]:h-[360px] max-[1025px]:h-[60vh] max-md:h-[70vh] flex-col overflow-hidden border px-[2.4vw] py-[2vw] max-[1025px]:py-[3vh] motion-reduce:static motion-reduce:mb-[3vw] motion-reduce:h-fit max-[1025px]:px-[5vw] max-md:px-[6vw] max-md:py-6 bg-white dark:bg-[#0D1818] text-black dark:text-white border-black/15 dark:border-emerald-500/25 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.12)] dark:shadow-[0_15px_35px_-10px_rgba(0,0,0,0.6)] transition-colors duration-500"
+              className="relative md:absolute md:inset-x-0 md:top-0 flex h-auto md:min-h-[410px] lg:min-h-[395px] flex-col overflow-hidden border p-6 sm:p-8 lg:px-[2.4vw] lg:py-[2vw] motion-reduce:static motion-reduce:mb-6 motion-reduce:h-fit bg-white dark:bg-[#0D1818] text-black dark:text-white border-black/15 dark:border-emerald-500/25 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.12)] dark:shadow-[0_15px_35px_-10px_rgba(0,0,0,0.6)] transition-colors duration-500"
             >
-              <h3
-                className="text-44 font-normal font-heading tracking-[-0.01em] max-[1440px]:text-[2.2vw] max-[1025px]:text-[4.4vw] max-md:text-[6.4vw] max-[1025px]:mb-[3vw] text-[#2D8B8B] dark:text-[#34D399]"
-              >
+              <h3 className="text-44 font-normal font-heading tracking-[-0.01em] mb-3 md:mb-0 text-[#2D8B8B] dark:text-[#34D399]">
                 {card.title}
               </h3>
 
-              <div
-                className="my-[1.2vw] max-[1025px]:hidden h-px w-full bg-black/15 dark:bg-white/10"
-              />
+              <div className="my-3 lg:my-[1.2vw] hidden md:block h-px w-full bg-black/15 dark:bg-white/10" />
 
-              <div className="flex pt-[1.5vh] items-start justify-between gap-[3vw] max-[1025px]:min-h-0 max-[1025px]:flex-1 max-[1025px]:flex-col max-[1025px]:gap-[4vw] max-[1025px]:pt-0 max-md:overflow-y-auto max-md:motion-reduce:overflow-y-visible">
+              <div className="flex flex-col md:flex-row pt-1 md:pt-2 items-start justify-between gap-6 lg:gap-[3vw]">
                 {/* Grid of 4 items */}
-                <div className="grid w-[48%] grid-cols-2 gap-y-[1.4vw] max-[1025px]:order-2 max-[1025px]:w-full max-[1025px]:grid-cols-1 max-[1025px]:gap-y-0">
+                <div className="grid w-full md:w-[50%] grid-cols-1 sm:grid-cols-2 gap-y-2 sm:gap-y-4 order-2 md:order-1">
                   {card.items.map((item, itemIdx) => {
                     const isEven = itemIdx % 2 === 0;
                     const isTop = itemIdx < 2;
                     return (
                       <div
                         key={item.label}
-                        className={`flex items-center w-[90%] gap-[1.1vw] max-[1025px]:w-[70%] max-[1025px]:gap-[3vw] max-[1025px]:py-[2vw] max-[1025px]:pr-0 max-[1025px]:pl-0 max-md:w-[85%] max-md:gap-[4vw] max-md:py-[2.5vw] border-black/15 dark:border-white/10 ${
+                        className={`flex items-center w-full gap-3.5 py-2.5 sm:py-1 border-black/15 dark:border-white/10 ${
                           isEven
-                            ? "border-r pr-[2vw] max-[1025px]:border-r-0"
-                            : "pl-[2vw] max-[1025px]:border-t"
-                        } ${!isTop ? "max-[1025px]:border-t" : ""}`}
+                            ? "sm:border-r sm:pr-4"
+                            : "sm:pl-4"
+                        } ${itemIdx > 0 ? "border-t sm:border-t-0" : ""} ${
+                          !isTop ? "sm:pt-2" : ""
+                        }`}
                       >
-                        <span
-                          className="flex size-[3.2vw] shrink-0 items-center justify-center rounded-[0.6vw] max-[1025px]:rounded-md max-[1025px]:size-[6vw] max-md:size-[12vw] max-w-[48px] max-h-[48px] bg-[#2D8B8B] dark:bg-[#164E4D]"
-                        >
+                        <span className="flex size-10 sm:size-11 shrink-0 items-center justify-center rounded-lg bg-[#2D8B8B] dark:bg-[#164E4D]">
                           <img
                             alt=""
                             aria-hidden="true"
@@ -270,12 +285,12 @@ export default function Features() {
                             width={40}
                             height={40}
                             decoding="async"
-                            className="w-[2vw] h-auto object-contain max-[1025px]:size-[3vw] max-md:size-[6vw] max-w-[30px]"
+                            className="size-5 sm:size-6 object-contain"
                             style={{ color: "transparent" }}
                             src={item.icon}
                           />
                         </span>
-                        <span className="text-22 max-[1025px]:text-[3vw] max-md:text-[4.4vw] text-black dark:text-slate-100">
+                        <span className="text-base lg:text-22 text-black dark:text-slate-100 leading-snug">
                           {item.label}
                         </span>
                       </div>
@@ -284,8 +299,8 @@ export default function Features() {
                 </div>
 
                 {/* Right description & Discover More button */}
-                <div className="flex w-[40%] flex-col items-start gap-[1.6vw] max-[1025px]:contents">
-                  <p className="text-22 w-[90%] leading-relaxed max-[1025px]:order-1 max-[1025px]:w-full max-[1025px]:text-[2.9vw] max-md:text-[4.4vw] text-black/80 dark:text-slate-300">
+                <div className="flex w-full md:w-[44%] flex-col items-start gap-5 order-1 md:order-2">
+                  <p className="text-base lg:text-22 leading-relaxed text-black/80 dark:text-slate-300">
                     {card.description}
                   </p>
 
@@ -293,9 +308,9 @@ export default function Features() {
                     text="Discover More"
                     href="#how-it-works"
                     showArrow
-                    className="text-[1.05vw] max-[1025px]:text-[2.4vw] max-md:text-[4.4vw] text-white"
+                    className="text-sm lg:text-base text-white"
                     arrowClassName="text-white"
-                    containerClassName="rounded-full px-[1.8vw] py-[0.8vw] max-[1025px]:order-3 max-[1025px]:mt-auto max-[1025px]:self-start max-[1025px]:px-[6vw] max-[1025px]:py-[2.6vw] max-md:px-[7vw] max-md:py-[4vw] bg-[#2D8B8B] hover:bg-[#206E6E] text-white"
+                    containerClassName="rounded-full px-6 py-3 bg-[#2D8B8B] hover:bg-[#206E6E] text-white"
                   />
                 </div>
               </div>

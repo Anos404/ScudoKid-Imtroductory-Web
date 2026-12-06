@@ -30,7 +30,7 @@ export default function StoreButton({
       case "apk":
         return "Android v1.0.0 (34 MB)";
       case "web":
-        return "Parent Web Dashboard";
+        return "Family & Guardian Dashboard";
       case "apple":
         return "Download on the";
       case "google":
@@ -44,7 +44,7 @@ export default function StoreButton({
       case "apk":
         return "Download APK";
       case "web":
-        return "Parent Portal";
+        return "Guardian Portal";
       case "apple":
         return "App Store";
       case "google":

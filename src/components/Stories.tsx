@@ -15,44 +15,43 @@ interface Story {
 const STORIES: Story[] = [
   {
     name: "Sarah Jenkins",
-    meta: "Parent of 2 · Early ScudoKid Pilot Family",
+    meta: "Parent of 2 · Child Digital Wellness Pilot",
     quote:
       "“The non-punitive approach completely transformed our household dynamic. Instead of fighting over hard screen locks, my 10-year-old takes pride in maintaining his 6-day habit streak to earn his Flappy Bird mini-game rewards.”",
     image: "/assets/media/sarah.421om4_1rin5r.webp",
   },
   {
-    name: "Dr. Farooq Ahmed",
-    meta: "Educational Researcher & Parent",
-    quote:
-      "“The Isolation Forest anomaly model is remarkably accurate. When my son experienced an unexpected spike in late-night gaming, ScudoKid gently flagged the deviation without throwing false alarms or causing alert fatigue.”",
-    image: "/assets/media/james.3q2ap-0j9ziko.webp",
-  },
-  {
     name: "Ayesha Siddiqui",
-    meta: "Working Mother of 3 · Karachi Pilot",
+    meta: "Working Woman & Commuter · Women's Safety Pilot",
     quote:
-      "“The one-tap SOS feature gives me peace of mind every single day. Knowing my daughter can broadcast her exact live GPS location to both parents in under 45 seconds with Twilio SMS backup is invaluable.”",
+      "“Commuting home after late shifts used to make my family anxious. With Scudo's safe commute corridor and one-tap silent SOS, my trusted circle knows I'm safe—and can reach my live GPS in under 45 seconds if anything feels wrong.”",
     image: "/assets/media/priya.2x66i3s4enqsw.webp",
   },
   {
-    name: "Dr. Tariq Memon",
-    meta: "Academic Advisor · Child AI Research",
+    name: "Dr. Farooq Ahmed",
+    meta: "Family Caregiver · Old Age & Child Protection",
     quote:
-      "“ScudoKid proves that sophisticated AI child safety shouldn't be a privilege limited to high-income nations. It is tailored for accessibility, robust privacy, and genuine trust between parent and child.”",
+      "“Scudo protects both my 76-year-old father and my son in one portal. When Dad's phone showed unusual prolonged inactivity one afternoon, Scudo's Isolation Forest alert notified me immediately—while keeping my son's screen habits balanced.”",
+    image: "/assets/media/james.3q2ap-0j9ziko.webp",
+  },
+  {
+    name: "Dr. Tariq Memon",
+    meta: "Academic Advisor · Inclusive Safety AI Research",
+    quote:
+      "“Scudo proves that sophisticated AI safety for children, women, and senior citizens shouldn't be a privilege limited to high-income nations. It is built for accessibility, privacy, and genuine family trust.”",
     image: "/assets/media/daniel.2nbusuabhs95u.webp",
   },
   {
     name: "Marcus Vance",
-    meta: "Father of 2 · Co-Parenting User",
+    meta: "Multi-Generation Household · Guardian Hub User",
     quote:
-      "“Managing geofences and viewing Gemini's plain-language weekly summaries has replaced hours of deciphering raw usage logs. The web portal gives both parents full visibility in one click.”",
+      "“Managing safe zones for school, my wife's evening commute, and my elderly mother's neighborhood walk in one place—alongside Gemini's plain-language weekly digests—gives our entire family peace of mind.”",
     image: "/assets/media/marcus.3kzcdjovw68uj.webp",
   },
 ];
 
 export default function Stories() {
   const [current, setCurrent] = useState(0);
-  const [stripIndex, setStripIndex] = useState(1);
   const zCounterRef = useRef(1);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -70,7 +69,6 @@ export default function Stories() {
     gsap.registerPlugin(ScrollTrigger);
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Fades for section header & cards
     [headingRef.current, paragraphRef.current, cardRef.current, stripWrapperRef.current].forEach(
       (el) => {
         if (!el) return;
@@ -99,7 +97,6 @@ export default function Stories() {
 
     const prev = current;
     setCurrent(next);
-    setStripIndex(index);
 
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clipActive = "inset(0%)";
@@ -114,7 +111,10 @@ export default function Stories() {
         if (im) im.style.clipPath = i === next ? clipActive : clipIdle;
       });
       textRefs.current.forEach((t, i) => {
-        if (t) t.style.opacity = i === next ? "1" : "0";
+        if (t) {
+          t.style.opacity = i === next ? "1" : "0";
+          t.style.visibility = i === next ? "visible" : "hidden";
+        }
       });
       return;
     }
@@ -146,33 +146,33 @@ export default function Stories() {
   return (
     <section
       id="stories"
-      className="relative w-full overflow-hidden bg-white dark:bg-[#070F0F] py-[7%] text-black dark:text-white max-[1025px]:py-[20%] transition-colors duration-500"
+      className="relative w-full overflow-hidden bg-white dark:bg-[#070F0F] py-16 md:py-[7%] text-black dark:text-white transition-colors duration-500"
     >
-      <div className="pl-[5%] max-[1025px]:px-[7%]">
+      <div className="px-5 sm:px-8 lg:pl-[5%]">
         <h2
           ref={headingRef}
-          className="font-heading w-[48vw] text-[3.8vw] leading-[1.1] font-normal tracking-[-0.02em] max-[1025px]:w-[82%] max-[1025px]:text-[6vw] max-md:text-[9vw] text-black dark:text-white opacity-0"
+          className="font-heading w-full lg:w-[52vw] leading-[1.1] font-normal tracking-[-0.02em] text-black dark:text-white opacity-0"
         >
-          Real Families. Proven Digital Wellness.
+          Real Families. All-Generation Peace of Mind.
         </h2>
 
         <p
           ref={paragraphRef}
-          className="text-24 mt-[1.6vw] max-w-[42vw] tracking-wide leading-[1.6] text-black/80 dark:text-slate-300 max-[1025px]:mt-[6vw] max-[1025px]:max-w-full max-[1025px]:text-[2.6vw] max-md:text-[4vw] opacity-0"
+          className="text-24 mt-4 lg:mt-[1.6vw] max-w-full lg:max-w-[46vw] tracking-wide leading-[1.6] text-black/80 dark:text-slate-300 opacity-0"
         >
-          Discover how ScudoKid&apos;s proactive AI models and trust-first safety architecture empower parents and children every day.
+          Discover how Scudo&apos;s proactive AI models protect children online, empower women on daily commutes, and safeguard elderly parents every day.
         </p>
       </div>
 
-      <div className="mt-[4vw] max-[1025px]:mt-[12vw] grid grid-cols-[minmax(0,1fr)_36vw] pl-[5%] max-[1025px]:px-[7%] items-start gap-[1.5vw] max-[1025px]:grid-cols-1 max-[1025px]:gap-[8vw]">
+      <div className="mt-8 lg:mt-[4vw] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_36vw] px-5 sm:px-8 lg:pr-0 lg:pl-[5%] items-start gap-8 lg:gap-[1.5vw]">
         {/* Main testimonial card */}
         <div
           ref={cardRef}
-          className="border-[#2D8B8B] dark:border-emerald-500/30 bg-white dark:bg-[#0D1818] shadow-xl dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)] relative min-h-[23.5vw] overflow-hidden rounded-[1.6vw] border px-[3vw] py-[3.2vw] max-[1025px]:min-h-0 max-md:rounded-[5vw] max-md:p-[7vw] opacity-0 transition-colors duration-500"
+          className="border-[#2D8B8B] dark:border-emerald-500/30 bg-white dark:bg-[#0D1818] shadow-xl dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)] relative overflow-hidden rounded-3xl lg:rounded-[1.6vw] border p-6 sm:p-8 lg:px-[3vw] lg:py-[3.2vw] opacity-0 transition-colors duration-500"
         >
-          <div className="flex items-start gap-[2.6vw] max-[1025px]:flex-col max-[1025px]:gap-[5vw] max-md:gap-[6vw]">
+          <div className="flex flex-col md:flex-row items-start gap-6 lg:gap-[2.6vw]">
             {/* Square image stack */}
-            <div className="relative aspect-square w-[18vw] shrink-0 overflow-hidden rounded-[1.1vw] max-[1025px]:w-[30vw] max-[1025px]:rounded-[2.5vw] max-md:w-[45vw] max-md:rounded-[4vw]">
+            <div className="relative aspect-square w-36 sm:w-44 md:w-52 lg:w-[17vw] max-w-[260px] shrink-0 overflow-hidden rounded-2xl lg:rounded-[1.1vw]">
               {STORIES.map((s, idx) => (
                 <div
                   key={s.name}
@@ -191,17 +191,8 @@ export default function Stories() {
                     draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className="object-cover grayscale"
-                    style={{
-                      position: "absolute",
-                      height: "100%",
-                      width: "100%",
-                      left: 0,
-                      top: 0,
-                      right: 0,
-                      bottom: 0,
-                      color: "transparent",
-                    }}
+                    className="object-cover grayscale size-full"
+                    style={{ color: "transparent" }}
                     src={s.image}
                   />
                 </div>
@@ -209,9 +200,9 @@ export default function Stories() {
             </div>
 
             {/* Testimonial Quote & Author */}
-            <div className="relative flex flex-1 flex-col justify-start">
+            <div className="relative flex flex-1 flex-col justify-start w-full">
               <svg
-                className="h-auto w-16"
+                className="h-auto w-10 sm:w-12 lg:w-14"
                 width="79"
                 height="59"
                 viewBox="0 0 79 59"
@@ -228,40 +219,27 @@ export default function Stories() {
                 />
               </svg>
 
-              <div className="relative mt-[1.4vw] max-md:mt-[5vw]">
-                {/* Spacer for heights */}
-                <div aria-hidden="true" className="invisible">
-                  <p className="text-24 leading-[1.4] text-black dark:text-slate-200 max-[1025px]:text-[2.4vw] max-md:text-[4vw]">
-                    {STORIES[0].quote}
-                  </p>
-                  <p className="mt-[1.6vw] text-[1.55vw] max-[1025px]:text-[2.6vw] max-md:mt-[6vw] max-md:text-[4.4vw]">
-                    {STORIES[0].name}
-                  </p>
-                  <p className="text-22 mt-[0.1vw] max-[1025px]:text-[2vw] max-md:text-[3.6vw]">
-                    {STORIES[0].meta}
-                  </p>
-                </div>
-
-                {/* Animated absolute blocks */}
+              {/* CSS Grid overlap guarantees height fits the tallest quote without clipping */}
+              <div className="mt-4 lg:mt-[1.4vw] grid grid-cols-1 grid-rows-1">
                 {STORIES.map((s, idx) => (
                   <div
                     key={s.name}
                     ref={(el) => {
                       if (el) textRefs.current[idx] = el;
                     }}
-                    className="absolute inset-x-0 top-0"
+                    className="col-start-1 row-start-1"
                     style={{
                       opacity: idx === 0 ? 1 : 0,
                       visibility: idx === 0 ? "visible" : "hidden",
                     }}
                   >
-                    <p className="text-24 leading-[1.4] text-black dark:text-slate-200 max-[1025px]:text-[2.4vw] max-md:text-[4vw]">
+                    <p className="text-base sm:text-lg lg:text-24 leading-[1.5] text-black dark:text-slate-200">
                       {s.quote}
                     </p>
-                    <p className="mt-[1.6vw] text-[1.55vw] text-[#2D8B8B] dark:text-[#34D399] font-bold max-[1025px]:text-[4vw] max-md:mt-[6vw] max-md:text-[5vw]">
+                    <p className="mt-5 lg:mt-[1.6vw] text-lg sm:text-xl lg:text-[1.55vw] text-[#2D8B8B] dark:text-[#34D399] font-bold">
                       {s.name}
                     </p>
-                    <p className="mt-[0.1vw] text-22 text-black/70 dark:text-slate-400 max-[1025px]:text-[2vw] max-md:text-[3.6vw]">
+                    <p className="mt-0.5 text-sm sm:text-base lg:text-22 text-black/70 dark:text-slate-400">
                       {s.meta}
                     </p>
                   </div>
@@ -272,28 +250,40 @@ export default function Stories() {
         </div>
 
         {/* Right controls & avatar strip */}
-        <div className="flex w-full flex-col items-end gap-[2vw] max-[1025px]:items-start">
-          <div className="pr-[7vw] max-[1025px]:pr-0">
-            <div className="flex items-center gap-[0.8vw] max-[1025px]:gap-3">
+        <div className="flex w-full flex-col items-start lg:items-end gap-5 lg:gap-[2vw]">
+          <div className="flex w-full items-center justify-between lg:justify-end lg:pr-[7vw]">
+            <div className="flex items-center gap-3">
               <ArrowButton direction="prev" onClick={() => goTo(current - 1)} />
               <ArrowButton direction="next" onClick={() => goTo(current + 1)} />
             </div>
+
+            {/* Compact mobile/tablet dots */}
+            <div className="flex items-center gap-2 lg:hidden">
+              {STORIES.map((s, idx) => (
+                <button
+                  key={s.name}
+                  type="button"
+                  aria-label={`View story from ${s.name}`}
+                  onClick={() => goTo(idx)}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    idx === current
+                      ? "w-7 bg-[#2D8B8B] dark:bg-emerald-400"
+                      : "w-2.5 bg-gray-300 dark:bg-white/20"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
 
-          {/* Avatar Strip Carousel */}
+          {/* Desktop Avatar Strip Carousel */}
           <div
             ref={stripWrapperRef}
-            style={{
-              ["--exp-bleed-desktop" as string]: "min(calc(13vw * 0.4 + 1.6vw), 1.5vw)",
-              ["--exp-bleed-tablet" as string]: "min(calc(25vw * 0.4 + 1.6vw), 1.5vw)",
-              ["--exp-bleed-mobile" as string]: "min(calc(26vw * 0.4 + 3vw), 1.5vw)",
-            }}
-            className="exp-clip -ml-(--exp-bleed) w-[calc(100%+var(--exp-bleed))] overflow-hidden [--exp-bleed:var(--exp-bleed-desktop)] max-[1025px]:hidden [--exp-bleed:var(--exp-bleed-tablet)] max-md:[--exp-bleed:var(--exp-bleed-mobile)] opacity-0"
+            className="hidden lg:block w-full overflow-hidden opacity-0"
           >
             <div className="w-full">
               <div
                 ref={stripRef}
-                className="flex w-full select-none cursor-grab active:cursor-grabbing exp-strip will-change-transform"
+                className="flex w-full select-none cursor-grab active:cursor-grabbing will-change-transform"
                 style={{
                   transform: `translateX(-${current * 14.6}vw)`,
                   transition: "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -308,10 +298,10 @@ export default function Stories() {
                       onClick={() => goTo(storyIndex)}
                       className="shrink-0 cursor-pointer"
                     >
-                      <div className="pr-[1.6vw] max-md:pr-[3vw]">
+                      <div className="pr-[1.6vw]">
                         <div
                           aria-hidden="true"
-                          className={`relative block aspect-square w-[13vw] overflow-hidden rounded-[1vw] max-[1025px]:w-[25vw] max-md:w-[26vw] max-md:rounded-[3vw] transition-opacity duration-500 ${
+                          className={`relative block aspect-square w-[13vw] overflow-hidden rounded-[1vw] transition-opacity duration-500 ${
                             isCurrent ? "opacity-0" : "opacity-100 hover:opacity-80"
                           }`}
                         >
@@ -320,17 +310,8 @@ export default function Stories() {
                             draggable={false}
                             loading="lazy"
                             decoding="async"
-                            className="object-cover"
-                            style={{
-                              position: "absolute",
-                              height: "100%",
-                              width: "100%",
-                              left: 0,
-                              top: 0,
-                              right: 0,
-                              bottom: 0,
-                              color: "transparent",
-                            }}
+                            className="object-cover size-full"
+                            style={{ color: "transparent" }}
                             src={s.image}
                           />
                         </div>

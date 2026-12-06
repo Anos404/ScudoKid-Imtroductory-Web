@@ -6,21 +6,21 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://scudokid.com"),
-  title: "ScudoKid — AI-Driven Child Safety & Monitoring Ecosystem",
+  metadataBase: new URL("https://scudosafety.com"),
+  title: "Scudo — AI-Driven Family, Women & Elderly Safety Ecosystem",
   description:
-    "An AI-powered unified child safety ecosystem connecting Parent Web Portal, Child Mobile App, and Super Admin Panel with real-time risk scoring, anomaly detection, geo-fencing, and non-punitive habit coaching.",
+    "An AI-powered unified safety ecosystem protecting children, women, and elderly loved ones—connecting the Guardian Web Portal, Scudo Mobile App, and Admin Panel with real-time SOS, geo-fencing, anomaly detection, and wellness coaching.",
   icons: {
-    icon: "/assets/media/scudokid-logo.png",
-    apple: "/assets/media/scudokid-logo.png",
+    icon: "/assets/media/scudo-logo.png",
+    apple: "/assets/media/scudo-logo.png",
   },
   openGraph: {
-    title: "ScudoKid — AI-Driven Child Safety & Monitoring Ecosystem",
+    title: "Scudo — AI-Driven Family, Women & Elderly Safety Ecosystem",
     description:
-      "An AI-powered unified child safety ecosystem connecting Parent Web Portal, Child Mobile App, and Super Admin Panel with real-time risk scoring, anomaly detection, geo-fencing, and non-punitive habit coaching.",
+      "An AI-powered unified safety ecosystem protecting children, women, and elderly loved ones with real-time SOS, geo-fencing, anomaly detection, and digital wellness.",
     images: [
       {
-        url: "/assets/media/scudokid-logo.png",
+        url: "/assets/media/scudo-logo.png",
         width: 1024,
         height: 1024,
       },
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ScudoKid — AI-Driven Child Safety & Monitoring Ecosystem",
+    title: "Scudo — AI-Driven Family, Women & Elderly Safety Ecosystem",
     description:
-      "An AI-powered unified child safety ecosystem connecting Parent Web Portal, Child Mobile App, and Super Admin Panel with real-time risk scoring, anomaly detection, geo-fencing, and non-punitive habit coaching.",
+      "An AI-powered unified safety ecosystem protecting children, women, and elderly loved ones with real-time SOS, geo-fencing, anomaly detection, and digital wellness.",
   },
 };
 
@@ -46,7 +46,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const stored = localStorage.getItem('scudokid-theme');
+                const stored = localStorage.getItem('scudo-theme');
                 if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                   document.documentElement.classList.add('dark');
                   document.documentElement.style.colorScheme = 'dark';
@@ -75,19 +75,19 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/media/scudokid-logo.png"
+          href="/assets/media/scudo-logo.png"
           fetchPriority="high"
         />
         <link
           rel="preload"
           as="image"
-          href="/assets/media/scudokid-hero-watermark.svg"
+          href="/assets/media/scudo-hero-watermark.svg"
           fetchPriority="high"
         />
         <link
           rel="preload"
           as="image"
-          href="/assets/media/scudokid-hero-phone.svg"
+          href="/assets/media/scudo-hero-phone.svg"
           fetchPriority="high"
         />
       </head>

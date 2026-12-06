@@ -11,7 +11,7 @@ export default function SectionBreak() {
   const { theme } = useTheme();
 
   const text =
-    "Child safety shouldn't feel like surveillance. ScudoKid builds digital responsibility through positive reinforcement, transparent boundaries, and proactive AI protection.";
+    "Safety shouldn't feel intrusive. Scudo protects children, women, and elderly loved ones with respectful boundaries, instant SOS response, and proactive AI care.";
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -29,7 +29,6 @@ export default function SectionBreak() {
     const midColor = isDark ? "#64748b" : "#aaaaaa";
     const highlightColor = isDark ? "#34D399" : "#2D8B8B";
 
-    // Reset base colors when theme changes
     gsap.set(chars, { color: initialBase, clearProps: "opacity" });
 
     if (isReduced) {
@@ -82,30 +81,43 @@ export default function SectionBreak() {
     };
   }, [theme]);
 
+  const words = text.split(" ");
+
   return (
     <section
       id="scudo-section-break"
       ref={sectionRef}
-      className="relative h-screen w-full bg-white dark:bg-[#070F0F] transition-colors duration-500"
+      className="relative min-h-[75vh] md:min-h-screen w-full bg-white dark:bg-[#070F0F] transition-colors duration-500 flex items-center justify-center py-16 md:py-0"
     >
-      <div className="sticky top-0 flex h-screen items-center justify-center overflow-x-hidden">
-        <div className="tf-text-wrapper relative z-10 mx-auto text-center w-[75%] max-[1025px]:w-[86%] max-md:w-[82%]">
+      <div className="md:sticky md:top-0 flex w-full md:h-screen items-center justify-center overflow-x-hidden px-5 sm:px-8">
+        <div className="tf-text-wrapper relative z-10 mx-auto text-center w-full max-w-5xl">
           <h3
             ref={headingRef}
-            className="tf-heading leading-[1.4] tracking-[-0.03em] font-heading font-medium! text-[5vw] max-[1025px]:text-[6vw] max-md:text-[9vw]!"
+            className="tf-heading leading-[1.35] tracking-[-0.03em] font-heading !font-medium text-[clamp(1.65rem,4.2vw,4rem)]"
             style={{ opacity: 1 }}
           >
-            {text.split("").map((char, index) => (
-              <span
-                key={index}
-                className="tf-char inline-block text-[#111111] dark:text-slate-400"
-                style={{
-                  willChange: "color, opacity",
-                  whiteSpace: char === " " ? "pre" : "normal",
-                }}
-              >
-                {char}
-              </span>
+            {words.map((word, wIdx) => (
+              <React.Fragment key={wIdx}>
+                <span className="inline-block whitespace-nowrap">
+                  {word.split("").map((char, cIdx) => (
+                    <span
+                      key={cIdx}
+                      className="tf-char inline-block text-[#111111] dark:text-slate-400"
+                      style={{ willChange: "color, opacity" }}
+                    >
+                      {char}
+                    </span>
+                  ))}
+                </span>
+                {wIdx < words.length - 1 && (
+                  <span
+                    className="tf-char inline-block text-[#111111] dark:text-slate-400"
+                    style={{ whiteSpace: "pre" }}
+                  >
+                    {" "}
+                  </span>
+                )}
+              </React.Fragment>
             ))}
           </h3>
         </div>

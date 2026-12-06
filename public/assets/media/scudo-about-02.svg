@@ -14,23 +14,21 @@
     </clipPath>
   </defs>
 
-  <!-- Phone Frame -->
   <rect x="12" y="12" width="433" height="924" rx="42" fill="url(#bodyBezelA2)" stroke="#475569" stroke-width="2.5" />
-  
+
   <g clip-path="url(#screenA2)">
     <rect x="22" y="22" width="413" height="904" fill="#F7FAF9" />
-    
+
     <!-- Status Bar -->
     <rect x="150" y="32" width="157" height="24" rx="12" fill="#000000" />
     <text x="56" y="50" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#0F172A">9:41</text>
     <circle cx="380" cy="46" r="4" fill="#10B981" />
 
-    <!-- Child App Header -->
+    <!-- App Header -->
     <g transform="translate(42, 70)">
-      <text x="0" y="18" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#5C6773">Good morning</text>
-      <text x="0" y="44" font-family="'Inter Tight', 'Inter', sans-serif" font-size="24" font-weight="800" fill="#16212E">Hi, Ayaan</text>
-      
-      <!-- Avatar -->
+      <text x="0" y="18" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#5C6773">Scudo Active Protection</text>
+      <text x="0" y="44" font-family="'Inter Tight', 'Inter', sans-serif" font-size="24" font-weight="800" fill="#16212E">Overall Safety Mode</text>
+
       <circle cx="340" cy="28" r="22" fill="#2D8B8B" />
       <circle cx="340" cy="22" r="8" fill="#ffffff" />
       <path d="M328 38 C328 32 334 30 340 30 C346 30 352 32 352 38 Z" fill="#ffffff" />
@@ -39,77 +37,74 @@
     <!-- Active Protection Hero Card -->
     <g transform="translate(42, 130)">
       <rect width="373" height="210" rx="24" fill="url(#childHeroA2)" />
-      
-      <!-- Badge -->
+
       <rect x="20" y="20" width="145" height="30" rx="15" fill="#ffffff" fill-opacity="0.14" />
       <circle cx="34" cy="35" r="4" fill="#34D399" />
-      <text x="46" y="39" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#E2F3F1">ACTIVE PROTECTION</text>
+      <text x="46" y="39" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#E2F3F1">ALL-AGE GUARDIAN</text>
 
       <text x="20" y="85" font-family="'Inter Tight', 'Inter', sans-serif" font-size="18" font-weight="800" fill="#ffffff">
-        “We’re protecting your child
+        “Safety built for children,
       </text>
       <text x="20" y="110" font-family="'Inter Tight', 'Inter', sans-serif" font-size="18" font-weight="800" fill="#ffffff">
-        every step of the way.”
+        women &amp; elderly loved ones.”
       </text>
 
       <text x="20" y="142" font-family="'Inter', sans-serif" font-size="12" font-weight="400" fill="#ffffff" fill-opacity="0.8">
-        Keeping digital exploration safe, balanced and positive.
+        Real-time SOS, commute tracking, and senior care check-ins.
       </text>
 
       <line x1="20" y1="165" x2="353" y2="165" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1" />
-      
+
       <g transform="translate(20, 190)" fill="#E2F3F1" font-family="'Inter', sans-serif" font-size="11" font-weight="600">
-        <text x="0" y="0">✓ Safe Browsing</text>
-        <text x="120" y="0">✓ Smart Filter</text>
-        <text x="235" y="0">✓ Family Linked</text>
+        <text x="0" y="0">✓ Safe Commute</text>
+        <text x="120" y="0">✓ Senior Check</text>
+        <text x="235" y="0">✓ Child Habits</text>
       </g>
     </g>
 
-    <!-- Habit Streaks -->
+    <!-- Women's Safety & Commute Card -->
     <g transform="translate(42, 355)">
       <rect width="373" height="120" rx="20" fill="#ffffff" stroke="#DCE6E4" stroke-width="1.5" />
-      <text x="20" y="30" font-family="'Inter Tight', 'Inter', sans-serif" font-size="16" font-weight="700" fill="#16212E">You're doing great today</text>
-      <rect x="270" y="16" width="84" height="24" rx="12" fill="#E1F0E9" />
-      <text x="312" y="32" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#2F6B52">4/5 habits</text>
+      <text x="20" y="30" font-family="'Inter Tight', 'Inter', sans-serif" font-size="16" font-weight="700" fill="#16212E">Women’s Safe Commute</text>
+      <rect x="260" y="16" width="94" height="24" rx="12" fill="#E1F0E9" />
+      <text x="307" y="32" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#2F6B52">Route Active</text>
 
-      <!-- Progress -->
       <rect x="20" y="55" width="333" height="10" rx="5" fill="#E2F3F1" />
-      <rect x="20" y="55" width="266" height="10" rx="5" fill="#2D8B8B" />
+      <rect x="20" y="55" width="280" height="10" rx="5" fill="#2D8B8B" />
 
-      <text x="20" y="92" font-family="'Inter', sans-serif" font-size="12" fill="#5C6773">🔥 No rule-breaks today — 6-day streak</text>
+      <text x="20" y="92" font-family="'Inter', sans-serif" font-size="12" fill="#5C6773">Live corridor shared · Instant silent SOS armed</text>
       <text x="353" y="92" text-anchor="end" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#2D8B8B">View →</text>
     </g>
 
-    <!-- AI Reward Games Unlocked Card -->
+    <!-- Old Age Care & Child Habits Dual Cards -->
     <g transform="translate(42, 490)">
       <rect width="373" height="160" rx="20" fill="#ffffff" stroke="#DCE6E4" stroke-width="1.5" />
-      <text x="20" y="30" font-family="'Inter Tight', 'Inter', sans-serif" font-size="15" font-weight="800" fill="#16212E">AI REWARD MINI-GAMES</text>
+      <text x="20" y="30" font-family="'Inter Tight', 'Inter', sans-serif" font-size="15" font-weight="800" fill="#16212E">CARE &amp; WELLNESS MODULES</text>
       <rect x="250" y="16" width="104" height="24" rx="12" fill="#FEF3C7" />
-      <text x="302" y="32" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#92400E">★ 20m Unlocked</text>
+      <text x="302" y="32" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#92400E">★ 24/7 Active</text>
 
-      <!-- Two games -->
       <g transform="translate(20, 52)">
         <rect width="158" height="88" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1" />
-        <text x="16" y="34" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#15803D">Flappy Bird</text>
-        <text x="16" y="54" font-family="'Inter', sans-serif" font-size="11" fill="#166534">Reward Game 1</text>
-        <text x="16" y="74" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#059669">Play Now →</text>
+        <text x="16" y="34" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#15803D">Senior Care</text>
+        <text x="16" y="54" font-family="'Inter', sans-serif" font-size="11" fill="#166534">Inactivity &amp; Fall AI</text>
+        <text x="16" y="74" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#059669">Check-In OK →</text>
       </g>
 
       <g transform="translate(195, 52)">
         <rect width="158" height="88" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
-        <text x="16" y="34" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">Tic Tac Toe</text>
-        <text x="16" y="54" font-family="'Inter', sans-serif" font-size="11" fill="#1E40AF">Reward Game 2</text>
-        <text x="16" y="74" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#2563EB">Play Now →</text>
+        <text x="16" y="34" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">Habit Rewards</text>
+        <text x="16" y="54" font-family="'Inter', sans-serif" font-size="11" fill="#1E40AF">Child Mini-Games</text>
+        <text x="16" y="74" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#2563EB">20m Earned →</text>
       </g>
     </g>
 
-    <!-- Transparent Monitoring Notice -->
+    <!-- Transparent Protection Notice -->
     <g transform="translate(42, 665)">
       <rect width="373" height="110" rx="18" fill="#E2F3F1" stroke="#2D8B8B" stroke-width="1" stroke-opacity="0.3" />
-      <text x="20" y="28" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#206E6E">TRANSPARENT PROTECTION NOTICE</text>
-      <text x="20" y="52" font-family="'Inter', sans-serif" font-size="12" fill="#16212E">Safe web filter is active. Adult and phishing content</text>
-      <text x="20" y="70" font-family="'Inter', sans-serif" font-size="12" fill="#16212E">are blocked to protect your digital learning journey.</text>
-      <text x="20" y="92" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#2D8B8B">Learn why content is filtered →</text>
+      <text x="20" y="28" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#206E6E">RESPECTFUL FAMILY PROTECTION</text>
+      <text x="20" y="52" font-family="'Inter', sans-serif" font-size="12" fill="#16212E">Emergency SOS, wandering geo-fences, and digital</text>
+      <text x="20" y="70" font-family="'Inter', sans-serif" font-size="12" fill="#16212E">wellness operate transparently across every age group.</text>
+      <text x="20" y="92" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#2D8B8B">View privacy &amp; safety policy →</text>
     </g>
 
     <!-- Bottom Tab Bar -->
@@ -119,9 +114,10 @@
       <circle cx="206" cy="18" r="24" fill="#EF4444" />
       <text x="206" y="23" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="900" fill="#ffffff">SOS</text>
       <text x="60" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#2D8B8B">Home</text>
-      <text x="130" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#5C6773">Time</text>
-      <text x="280" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#5C6773">Games</text>
+      <text x="130" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#5C6773">Routes</text>
+      <text x="280" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#5C6773">Care</text>
       <text x="350" y="24" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#5C6773">Chat</text>
     </g>
   </g>
 </svg>
+

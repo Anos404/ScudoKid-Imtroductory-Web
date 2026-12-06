@@ -17,17 +17,17 @@ interface SmarterCard {
 const SMARTER_CARDS: SmarterCard[] = [
   {
     id: 1,
-    title: "Telemetry\nIngestion",
+    title: "Multi-Age\nTelemetry",
     description:
-      "Child mobile app streams daily screen time, app category switches, and GPS coordinates every 45-60s via low-power background service.",
+      "Scudo mobile devices stream GPS coordinates, commute routes, activity signals, and screen patterns every 45–60s via a low-power background service.",
     icon: "/assets/media/device-int.2av8zoo8l_0t9.svg",
     bg: "#2D8B8B",
   },
   {
     id: 2,
-    title: "Addiction\nDetection",
+    title: "Behavioral &\nRisk Scoring",
     description:
-      "Weighted mathematical formula scores digital addiction (0–100) using night usage ratio, daily session frequency, and app switch rate.",
+      "Quantifies child digital addiction (0–100), women's commute route safety, and elderly daily activity levels into clear, real-time wellness scores.",
     icon: "/assets/media/energy.3mpiysm5ns4jp.svg",
     bg: "#0d0d0d",
     border: "1px solid rgba(255,255,255,0.25)",
@@ -37,7 +37,7 @@ const SMARTER_CARDS: SmarterCard[] = [
     id: 3,
     title: "Isolation Forest\nAnomaly ML",
     description:
-      "Machine learning classifier trained on a 7-day rolling data baseline. Automatically flags behavioral deviations > 2σ without false alarm fatigue.",
+      "Trained on a 7-day rolling baseline per family member. Flags screen spikes, unexpected late-night route deviations, or senior inactivity (>2σ) without false alarms.",
     icon: "/assets/media/system.1ljjyh27kp9zx.svg",
     bg: "#2D8B8B",
   },
@@ -45,7 +45,7 @@ const SMARTER_CARDS: SmarterCard[] = [
     id: 4,
     title: "Smart Alert\nClassification",
     description:
-      "Events triaged into Informational (dashboard), Warning (push banner), and Critical (siren + Twilio SMS), keeping parents calm and responsive.",
+      "Events are triaged into Informational (dashboard log), Warning (guardian push banner), and Critical (instant SOS siren + Twilio SMS), eliminating alert fatigue.",
     icon: "/assets/media/priority.25ha3b0f2gwif.svg",
     bg: "#0d0d0d",
     border: "1px solid rgba(255,255,255,0.25)",
@@ -53,9 +53,9 @@ const SMARTER_CARDS: SmarterCard[] = [
   },
   {
     id: 5,
-    title: "Gemini AI\nWeekly Digests",
+    title: "Gemini AI\nCare Digests",
     description:
-      "LLM synthesis translates thousands of telemetry points into compassionate, actionable weekly progress summaries for parents.",
+      "LLM synthesis translates thousands of telemetry signals into clear, compassionate weekly safety and care summaries for parents, women, and elderly caregivers.",
     icon: "/assets/media/cloud.3sharn5600nmt.svg",
     bg: "#2D8B8B",
   },
@@ -73,7 +73,6 @@ export default function Smarter() {
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      // Heading & paragraph fades
       [headingRef.current, paragraphRef.current].forEach((el) => {
         if (!el) return;
         gsap.fromTo(
@@ -95,42 +94,46 @@ export default function Smarter() {
 
       const track = trackRef.current;
       const pinWrapper = pinWrapperRef.current;
-      if (!track || !pinWrapper) return;
+      if (!track || !pinWrapper || isReduced) return;
 
-      if (isReduced) {
+      const mm = gsap.matchMedia();
+
+      // Desktop pinned horizontal scroll
+      mm.add("(min-width: 1024px)", () => {
         gsap.set(track, { x: 0, xPercent: 0 });
-        return;
-      }
 
-      // Initial position
-      gsap.set(track, { x: 0, xPercent: 0 });
+        const getScrollDistance = () => {
+          const paddingRight = window.innerWidth * 0.06;
+          return Math.max(0, track.scrollWidth - window.innerWidth + paddingRight);
+        };
 
-      const getScrollDistance = () => {
-        const paddingRight = window.innerWidth * 0.06;
-        return Math.max(0, track.scrollWidth - window.innerWidth + paddingRight);
-      };
+        const tween = gsap.to(track, {
+          x: () => -getScrollDistance(),
+          ease: "none",
+        });
 
-      const tween = gsap.to(track, {
-        x: () => -getScrollDistance(),
-        ease: "none",
+        ScrollTrigger.create({
+          trigger: pinWrapper,
+          start: "top top",
+          end: () => `+=${Math.max(window.innerHeight * 1.4, getScrollDistance() + 250)}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.3,
+          animation: tween,
+          invalidateOnRefresh: true,
+        });
+
+        const refreshTimeout = setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 150);
+
+        return () => clearTimeout(refreshTimeout);
       });
 
-      ScrollTrigger.create({
-        trigger: pinWrapper,
-        start: "top top",
-        end: () => `+=${Math.max(window.innerHeight * 1.5, getScrollDistance() + 250)}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.3,
-        animation: tween,
-        invalidateOnRefresh: true,
+      // Reset transform on mobile/tablet so native touch horizontal scroll works cleanly
+      mm.add("(max-width: 1023px)", () => {
+        gsap.set(track, { clearProps: "transform" });
       });
-
-      const refreshTimeout = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
-
-      return () => clearTimeout(refreshTimeout);
     }, sectionRef);
 
     return () => {
@@ -143,10 +146,8 @@ export default function Smarter() {
     const tex = card.querySelector<HTMLElement>(".smarter-card-texture");
     if (!tex) return;
     const r = card.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    tex.style.setProperty("--tx", `${x}px`);
-    tex.style.setProperty("--ty", `${y}px`);
+    tex.style.setProperty("--tx", `${e.clientX - r.left}px`);
+    tex.style.setProperty("--ty", `${e.clientY - r.top}px`);
   };
 
   const handleCardMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -154,10 +155,8 @@ export default function Smarter() {
     const tex = card.querySelector<HTMLElement>(".smarter-card-texture");
     if (!tex) return;
     const r = card.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    tex.style.setProperty("--tx", `${x}px`);
-    tex.style.setProperty("--ty", `${y}px`);
+    tex.style.setProperty("--tx", `${e.clientX - r.left}px`);
+    tex.style.setProperty("--ty", `${e.clientY - r.top}px`);
     gsap.to(tex, { opacity: 0.9, duration: 0.45, ease: "power2.out", overwrite: "auto" });
   };
 
@@ -176,88 +175,89 @@ export default function Smarter() {
     >
       <div
         ref={pinWrapperRef}
-        className="flex h-screen w-full flex-col justify-start pt-[6vh] max-md:pt-[4vh] gap-[2.5vw] max-[1025px]:gap-[4vw] max-md:gap-5 overflow-hidden motion-reduce:h-fit motion-reduce:overflow-visible"
+        className="flex min-h-fit lg:h-screen w-full flex-col justify-start py-12 lg:py-0 lg:pt-[7vh] gap-6 lg:gap-[2.5vw] lg:overflow-hidden motion-reduce:h-fit motion-reduce:overflow-visible"
       >
-        <div className="mx-auto flex w-full max-w-400 shrink-0 flex-col gap-[1.5vw] px-[5%] max-[1025px]:px-[7%] max-md:gap-4">
+        <div className="mx-auto flex w-full max-w-400 shrink-0 flex-col gap-4 lg:gap-[1.5vw] px-5 sm:px-8 lg:px-[5%]">
           <h2
             ref={headingRef}
-            className="font-heading w-[65%] max-[1025px]:w-full leading-[1.1] font-normal tracking-[-0.02em] whitespace-pre-line text-black dark:text-white opacity-0"
+            className="font-heading w-full lg:w-[65%] leading-[1.1] font-normal tracking-[-0.02em] whitespace-pre-line text-black dark:text-white opacity-0"
           >
-            Every Signal Makes the ScudoKid AI Engine Smarter
+            Every Signal Makes the Scudo AI Engine Smarter
           </h2>
 
-          <div className="flex items-center justify-between gap-[4vw] max-[1025px]:flex-col max-[1025px]:items-start max-[1025px]:gap-6">
+          <div className="flex items-center justify-between gap-6">
             <p
               ref={paragraphRef}
-              className="text-24 max-w-[42vw] leading-normal text-black/80 dark:text-slate-300 max-[1025px]:max-w-full max-[1025px]:text-[2.6vw] max-md:text-[4vw] opacity-0"
+              className="text-24 max-w-full lg:max-w-[46vw] leading-normal text-black/80 dark:text-slate-300 opacity-0"
             >
-              Raw telemetry transforms into actionable parental protection through four interconnected machine learning and rule-based analytical pipelines.
+              Raw telemetry transforms into proactive safety for children, women, and elderly family members through interconnected machine learning and rule-based analytical pipelines.
             </p>
           </div>
         </div>
 
-        {/* Horizontal scroll track with spotlight cards */}
-        <div
-          ref={trackRef}
-          className="flex w-max shrink-0 gap-[1.9vw] px-[5%] max-[1025px]:gap-[4.4vw] max-[1025px]:px-[7%] max-md:gap-[7vw] max-md:px-[9%] will-change-transform motion-reduce:overflow-x-auto motion-reduce:w-full motion-reduce:pb-4"
-        >
-          {SMARTER_CARDS.map((card) => (
-            <div
-              key={card.id}
-              onMouseMove={handleCardMouseMove}
-              onMouseEnter={handleCardMouseEnter}
-              onMouseLeave={handleCardMouseLeave}
-              style={{
-                backgroundColor: card.bg,
-                border: card.border || "none",
-                color: card.textColor || "#ffffff",
-              }}
-              className="relative flex aspect-440/477 max-[1025px]:aspect-auto max-[1025px]:h-[45vh] max-md:h-[100vw] w-[28vw] shrink-0 flex-col overflow-hidden rounded-xl p-[2vw] max-[1025px]:p-[4vw] select-none will-change-transform max-[1025px]:w-[50vw] max-md:w-[76vw] max-md:rounded-3xl max-md:p-6 cursor-pointer"
-            >
-              {/* Spotlight texture */}
-              <img
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width={1024}
-                height={1536}
-                decoding="async"
-                className="smarter-card-texture pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 mix-blend-screen will-change-[opacity,mask-position]"
+        {/* Horizontal scroll track (Pinned on Desktop, Touch-Swipe Snap on Mobile/Tablet) */}
+        <div className="w-full overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-4 lg:pb-0">
+          <div
+            ref={trackRef}
+            className="flex w-max shrink-0 gap-4 sm:gap-6 lg:gap-[1.9vw] px-5 sm:px-8 lg:px-[5%] will-change-transform"
+          >
+            {SMARTER_CARDS.map((card) => (
+              <div
+                key={card.id}
+                onMouseMove={handleCardMouseMove}
+                onMouseEnter={handleCardMouseEnter}
+                onMouseLeave={handleCardMouseLeave}
                 style={{
-                  color: "transparent",
-                  maskImage:
-                    "radial-gradient(circle 170px at var(--tx, 0px) var(--ty, 0px), #000 55%, transparent 100%)",
-                  WebkitMaskImage:
-                    "radial-gradient(circle 170px at var(--tx, 0px) var(--ty, 0px), #000 55%, transparent 100%)",
+                  backgroundColor: card.bg,
+                  border: card.border || "none",
+                  color: card.textColor || "#ffffff",
                 }}
-                src="/assets/media/card-texture.2ehejv0p_86-0.webp"
-              />
-
-              <div className="relative z-10 flex h-[45%] max-[1025px]:h-[40%] shrink-0 items-start">
+                className="snap-start relative flex min-h-[340px] sm:min-h-[380px] lg:aspect-440/477 w-[80vw] sm:w-[46vw] lg:w-[27vw] max-w-[420px] shrink-0 flex-col justify-between overflow-hidden rounded-3xl lg:rounded-xl p-6 sm:p-7 lg:p-[2vw] select-none will-change-transform cursor-pointer"
+              >
                 <img
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
-                  width={70}
-                  height={70}
+                  width={1024}
+                  height={1536}
                   decoding="async"
-                  className="h-[3vw] w-[3vw] object-contain max-[1025px]:h-[5.5vw] max-[1025px]:w-[5.5vw] max-md:h-[12vw] max-md:w-[12vw]"
-                  style={{ color: "transparent" }}
-                  src={card.icon}
+                  className="smarter-card-texture pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 mix-blend-screen will-change-[opacity,mask-position]"
+                  style={{
+                    color: "transparent",
+                    maskImage:
+                      "radial-gradient(circle 170px at var(--tx, 0px) var(--ty, 0px), #000 55%, transparent 100%)",
+                    WebkitMaskImage:
+                      "radial-gradient(circle 170px at var(--tx, 0px) var(--ty, 0px), #000 55%, transparent 100%)",
+                  }}
+                  src="/assets/media/card-texture.2ehejv0p_86-0.webp"
                 />
-              </div>
 
-              <div className="relative z-10 flex flex-1 flex-col gap-[1.8vw] max-md:gap-6">
-                <h3 className="font-heading text-44 leading-[1.15] font-normal tracking-tight whitespace-pre-line text-white max-[1025px]:text-[4vw] max-md:text-[7vw]">
-                  {card.title}
-                </h3>
+                <div className="relative z-10 flex shrink-0 items-start mb-6 lg:mb-0 lg:h-[38%]">
+                  <img
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    width={70}
+                    height={70}
+                    decoding="async"
+                    className="size-12 lg:h-[3vw] lg:w-[3vw] object-contain"
+                    style={{ color: "transparent" }}
+                    src={card.icon}
+                  />
+                </div>
 
-                <p className="max-w-[96%] text-22 tracking-wide leading-[1.3] font-normal text-white max-[1025px]:text-[2.5vw] max-md:text-[3.6vw]">
-                  {card.description}
-                </p>
+                <div className="relative z-10 flex flex-1 flex-col gap-3 sm:gap-4 lg:gap-[1.4vw]">
+                  <h3 className="font-heading text-2xl sm:text-3xl lg:text-44 leading-[1.15] font-normal tracking-tight whitespace-pre-line text-white">
+                    {card.title}
+                  </h3>
+
+                  <p className="max-w-[96%] text-sm sm:text-base lg:text-22 tracking-wide leading-[1.45] font-normal text-white/95">
+                    {card.description}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

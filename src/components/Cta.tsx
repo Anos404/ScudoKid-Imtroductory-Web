@@ -36,32 +36,42 @@ export default function Cta() {
   return (
     <section
       id="cta"
-      className="relative flex min-h-[70vh] w-full flex-col items-center justify-center bg-[#F7FAF9] dark:bg-[#081212] px-[5%] py-20 text-center border-t border-[#DCE6E4] dark:border-emerald-950/40 transition-colors duration-500"
+      className="relative flex min-h-[65vh] w-full flex-col items-center justify-center bg-[#F7FAF9] dark:bg-[#081212] px-5 sm:px-8 lg:px-[5%] py-16 md:py-20 text-center border-t border-[#DCE6E4] dark:border-emerald-950/40 transition-colors duration-500"
     >
       <div className="mx-auto max-w-4xl space-y-6">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#E2F3F1] dark:bg-emerald-950/60 border border-[#2D8B8B]/30 dark:border-emerald-500/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1A4F4F] dark:text-emerald-300">
-          Get Started with ScudoKid
-        </span>
+        <div className="flex flex-col items-center gap-4">
+          <div className="size-16 rounded-2xl bg-white p-2 shadow-md border border-[#DCE6E4] flex items-center justify-center">
+            <img
+              src="/assets/media/scudo-logo.png"
+              alt="Scudo Logo"
+              width={64}
+              height={64}
+              className="size-full object-contain"
+            />
+          </div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#E2F3F1] dark:bg-emerald-950/60 border border-[#2D8B8B]/30 dark:border-emerald-500/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1A4F4F] dark:text-emerald-300">
+            Get Started with Scudo
+          </span>
+        </div>
 
         <h2
           ref={headingRef}
           className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight opacity-0"
         >
-          Empower Your Family with Proactive Child Safety
+          Protect Every Loved One with Proactive AI Safety
         </h2>
 
         <p
           ref={subtextRef}
           className="mx-auto max-w-2xl text-base sm:text-lg text-gray-600 dark:text-slate-300 leading-relaxed opacity-0"
         >
-          Download the Android Child Mobile App APK or launch the Parent Web Portal demo to experience proactive AI risk scoring, real-time geo-fencing, and positive habit rewards.
+          Download the Scudo Android Mobile App APK or explore the Guardian Web Portal to safeguard children, women, and elderly family members in one unified ecosystem.
         </p>
 
         <div
           ref={btnWrapRef}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 opacity-0"
         >
-          {/* Primary APK Download Button */}
           <button
             type="button"
             onClick={(e) => {
@@ -74,10 +84,9 @@ export default function Cta() {
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span>Download Child APK (34 MB)</span>
+            <span>Download Scudo APK (34 MB)</span>
           </button>
 
-          {/* Parent Portal Button */}
           <a
             href="#ecosystem"
             className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white dark:bg-[#0E1A1A] hover:bg-gray-100 dark:hover:bg-[#132424] border border-gray-300 dark:border-white/15 px-8 py-4 text-base font-bold text-gray-800 dark:text-white shadow-sm transition-all"
@@ -87,15 +96,14 @@ export default function Cta() {
               <path d="M3 9h18" />
               <path d="M9 21V9" />
             </svg>
-            <span>Explore Parent Portal</span>
+            <span>Explore Guardian Portal</span>
           </a>
         </div>
 
         <div className="pt-2 text-xs text-gray-500 dark:text-slate-400">
-          <span>Compatible with Android 9.0+ • Next.js Parent Web Dashboard • Built for Family Digital Wellbeing</span>
+          <span>Compatible with Android 9.0+ • Next.js Guardian Web Dashboard • Child, Women &amp; Elderly Safety</span>
         </div>
       </div>
     </section>
   );
 }
-

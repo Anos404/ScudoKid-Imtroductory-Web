@@ -45,10 +45,10 @@ const HoverText = React.forwardRef<HTMLAnchorElement, HoverTextProps>(function H
     if (hoverColor) return hoverColor;
     const key = text.trim().toLowerCase();
     if (key === "get started") return "#000000";
-    if (key === "parent portal") return "#000000";
+    if (key === "guardian portal" || key === "family portal") return "#000000";
     if (key === "read article" || key === "read paper") return "rgba(255,255,255,0.7)";
     if (key === "all articles" || key === "all research") return "#ffffff";
-    if (key === "download scudokid app" || key === "launch scudokid portal" || key === "explore portal") return "#ffffff";
+    if (key === "download scudo app" || key === "launch scudo portal" || key === "explore portal") return "#ffffff";
     if (key === "book your first service" || key === "explore ecosystem") return "#ffffff";
     if (key === "discover more") return "#ffffff";
     if (key === "back to top") return "#ffffff";

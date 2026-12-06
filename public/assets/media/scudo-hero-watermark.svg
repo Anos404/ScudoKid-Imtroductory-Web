@@ -15,12 +15,13 @@
     y="265"
     text-anchor="middle"
     font-family="'Host Grotesk', 'Inter', -apple-system, sans-serif"
-    font-size="285"
+    font-size="310"
     font-weight="900"
-    letter-spacing="-0.035em"
+    letter-spacing="-0.025em"
     fill="url(#scudoWatermarkGrad)"
     filter="url(#subtleGlow)"
   >
-    SCUDOKID
+    SCUDO
   </text>
 </svg>
+

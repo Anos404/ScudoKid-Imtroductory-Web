@@ -14,22 +14,22 @@ interface Article {
 
 const ARTICLES: Article[] = [
   {
-    title: "Quantifying Digital Addiction with Unsupervised ML & Telemetry",
+    title: "Isolation Forest ML for Multi-Age Behavioral & Safety Anomalies",
     date: "October 2026",
     image: "/assets/media/blog1.41sziov0xtki9.webp",
   },
   {
-    title: "Why Non-Punitive Child Safety Builds Stronger Family Trust",
+    title: "Designing Safe Commute Corridors & <45s SOS for Women's Safety",
     date: "September 2026",
     image: "/assets/media/blog2.2-u2d703v7nxx.webp",
   },
   {
-    title: "Sub-45s Geo-Fencing Architecture Using Haversine & WebSockets",
+    title: "Proactive Inactivity & Wandering Alerts in Old Age Care",
     date: "August 2026",
     image: "/assets/media/blog3.1p2xpkxbs5ocg.webp",
   },
   {
-    title: "Democratizing AI Child Safety in Developing Regions: A Field Study",
+    title: "Non-Punitive Digital Wellness & Positive Habit Streaks for Youth",
     date: "July 2026",
     image: "/assets/media/blog4.0c3673g_6n_kt.webp",
   },
@@ -48,7 +48,8 @@ export default function Resources() {
   const allArticlesRef = useRef<HTMLDivElement>(null);
   const arrowsRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const maxIndex = ARTICLES.length - 1;
 
@@ -56,7 +57,6 @@ export default function Resources() {
     gsap.registerPlugin(ScrollTrigger);
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Fades for section header & buttons
     [headingRef.current, paragraphRef.current, allArticlesRef.current, arrowsRef.current].forEach(
       (el) => {
         if (!el) return;
@@ -78,7 +78,6 @@ export default function Resources() {
       }
     );
 
-    // Rail entrance
     const rail = railRef.current;
     if (rail) {
       if (isReduced || window.innerWidth <= 1025) {
@@ -86,11 +85,11 @@ export default function Resources() {
       } else {
         gsap.fromTo(
           rail,
-          { xPercent: 30, opacity: 0 },
+          { xPercent: 25, opacity: 0 },
           {
             xPercent: 0,
             opacity: 1,
-            duration: 1.8,
+            duration: 1.4,
             ease: "power4.out",
             scrollTrigger: { trigger: rail, start: "top 85%", once: true },
           }
@@ -99,49 +98,57 @@ export default function Resources() {
     }
   }, []);
 
-  const handlePrev = () => {
-    setScrollIndex((prev) => Math.max(0, prev - 1));
+  const scrollToCard = (targetIndex: number) => {
+    const clamped = Math.max(0, Math.min(maxIndex, targetIndex));
+    setScrollIndex(clamped);
+    const scroller = scrollerRef.current;
+    const card = cardRefs.current[clamped];
+    if (scroller && card) {
+      scroller.scrollTo({
+        left: card.offsetLeft - scroller.offsetLeft,
+        behavior: "smooth",
+      });
+    }
   };
 
-  const handleNext = () => {
-    setScrollIndex((prev) => Math.min(maxIndex, prev + 1));
-  };
+  const handlePrev = () => scrollToCard(scrollIndex - 1);
+  const handleNext = () => scrollToCard(scrollIndex + 1);
 
   return (
     <section
       id="resources"
-      className="relative w-full overflow-hidden bg-white dark:bg-[#070F0F] py-[7%] text-black dark:text-white max-[1025px]:py-[10%] transition-colors duration-500"
+      className="relative w-full overflow-hidden bg-white dark:bg-[#070F0F] py-16 md:py-[7%] text-black dark:text-white transition-colors duration-500"
     >
-      <div className="px-[5%] max-[1025px]:px-[7%]">
+      <div className="px-5 sm:px-8 lg:px-[5%]">
         <h2
           ref={headingRef}
-          className="font-heading w-[55vw] text-[3.8vw] leading-[1.1] font-normal tracking-[-0.02em] max-[1025px]:w-full max-[1025px]:text-[6vw] max-md:text-[9vw] text-black dark:text-white opacity-0"
+          className="font-heading w-full lg:w-[55vw] leading-[1.1] font-normal tracking-[-0.02em] text-black dark:text-white opacity-0"
         >
           Research, Papers &amp; Engineering Insights
         </h2>
 
         <p
           ref={paragraphRef}
-          className="text-24 mt-[1.6vw] max-w-[34vw] leading-[1.6] text-black/80 dark:text-slate-300 max-[1025px]:mt-[3vw] max-[1025px]:max-w-full max-[1025px]:text-[2.6vw] max-md:text-[4vw] opacity-0"
+          className="text-24 mt-4 lg:mt-[1.6vw] max-w-full lg:max-w-[38vw] leading-[1.6] text-black/80 dark:text-slate-300 opacity-0"
         >
-          Scientific and architectural publications authored for the ScudoKid child safety ecosystem.
+          Scientific and architectural publications authored for the Scudo all-age safety ecosystem.
         </p>
       </div>
 
-      <div className="mt-[4vw] flex items-stretch gap-[3vw] pl-[5%] max-[1025px]:pl-0 max-[1025px]:mt-[8vw] max-[1025px]:flex-col max-[1025px]:gap-[6vw]">
+      <div className="mt-8 lg:mt-[4vw] flex flex-col lg:flex-row items-stretch gap-6 lg:gap-[3vw] lg:pl-[5%]">
         {/* Left Column Controls */}
-        <div className="flex w-[24%] pb-[2vw] shrink-0 flex-col justify-between max-[1025px]:contents">
-          <div ref={allArticlesRef} className="w-fit max-[1025px]:order-1 max-[1025px]:px-[7%] opacity-0">
+        <div className="flex w-full lg:w-[24%] lg:pb-[2vw] shrink-0 flex-row lg:flex-col items-center lg:items-start justify-between px-5 sm:px-8 lg:px-0">
+          <div ref={allArticlesRef} className="w-fit opacity-0">
             <HoverText
               text="All Research"
-              href="#"
-              className="text-22 tracking-tight max-[1025px]:text-[2.4vw] max-md:text-[3.6vw] text-white"
-              containerClassName="w-fit rounded-full max-[1025px]:mb-7 bg-[#2D8B8B] px-[1.8vw] py-[0.7vw] text-white max-[1025px]:px-20 max-[1025px]:py-5"
+              href="#resources"
+              className="text-base lg:text-22 tracking-tight text-white"
+              containerClassName="w-fit rounded-full bg-[#2D8B8B] px-6 py-3 lg:px-[1.8vw] lg:py-[0.7vw] text-white"
             />
           </div>
 
-          <div ref={arrowsRef} className="w-fit max-[1025px]:order-3 max-[1025px]:px-[7%] opacity-0">
-            <div className="flex items-center gap-[0.8vw] max-[1025px]:gap-3">
+          <div ref={arrowsRef} className="w-fit opacity-0">
+            <div className="flex items-center gap-3">
               <ArrowButton
                 direction="prev"
                 onClick={handlePrev}
@@ -150,62 +157,55 @@ export default function Resources() {
               <ArrowButton
                 direction="next"
                 onClick={handleNext}
-                disabled={scrollIndex >= maxIndex - 1}
+                disabled={scrollIndex >= maxIndex}
               />
             </div>
           </div>
         </div>
 
         {/* Right Carousel Track */}
-        <div ref={railRef} className="relative min-w-0 flex-1 max-[1025px]:order-2">
-          <div className="w-full overflow-hidden">
-            <div
-              ref={containerRef}
-              className="flex w-full select-none cursor-grab active:cursor-grabbing pr-[5%] max-[1025px]:px-[7%] gap-[1.5vw] max-[1025px]:gap-[3.5vw] max-md:gap-[5vw] transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-              style={{
-                transform: `translateX(-${scrollIndex * 31.5}vw)`,
-                touchAction: "pan-y",
-              }}
-            >
-              {ARTICLES.map((article) => (
-                <div key={article.title} className="shrink-0">
-                  <article className="group relative h-[34vw] overflow-hidden w-[30vw] shrink-0 rounded-[1.4vw] max-[1025px]:h-[52vw] max-[1025px]:w-[42vw] max-md:h-[110vw] max-md:w-[82vw] max-md:rounded-[4vw] cursor-pointer">
+        <div ref={railRef} className="relative min-w-0 flex-1">
+          <div
+            ref={scrollerRef}
+            className="w-full overflow-x-auto snap-x snap-mandatory scroll-smooth"
+          >
+            <div className="flex w-max select-none px-5 sm:px-8 lg:px-0 lg:pr-[5%] gap-4 sm:gap-6 lg:gap-[1.5vw]">
+              {ARTICLES.map((article, idx) => (
+                <div
+                  key={article.title}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  className="shrink-0 snap-start"
+                >
+                  <article className="group relative h-[380px] sm:h-[420px] lg:h-[34vw] w-[80vw] sm:w-[46vw] lg:w-[30vw] max-w-[440px] shrink-0 overflow-hidden rounded-2xl lg:rounded-[1.4vw] cursor-pointer">
                     <img
                       alt={article.title}
                       draggable={false}
                       loading="lazy"
                       decoding="async"
-                      className="object-cover rounded-lg overflow-hidden transition-transform duration-700 ease-out group-hover:scale-105"
-                      style={{
-                        position: "absolute",
-                        height: "100%",
-                        width: "100%",
-                        left: 0,
-                        top: 0,
-                        right: 0,
-                        bottom: 0,
-                        color: "transparent",
-                      }}
+                      className="object-cover size-full rounded-lg overflow-hidden transition-transform duration-700 ease-out group-hover:scale-105"
+                      style={{ color: "transparent" }}
                       src={article.image}
                     />
 
                     {/* Bottom overlay panel */}
-                    <div className="absolute inset-x-0 bottom-0 rounded-t-lg bg-black/40 px-[1.8vw] py-[1.6vw] backdrop-blur-md max-md:px-[6vw] max-md:py-[6vw] transition-all duration-500 transform translate-y-[35%] group-hover:translate-y-0">
-                      <h3 className="w-[90%] text-30 leading-[1.2] font-normal text-white max-[1025px]:text-[3vw] max-md:text-[6vw]">
+                    <div className="absolute inset-x-0 bottom-0 rounded-t-lg bg-black/55 px-5 py-5 sm:px-6 sm:py-6 lg:px-[1.8vw] lg:py-[1.6vw] backdrop-blur-md transition-all duration-500 transform translate-y-0 lg:translate-y-[32%] lg:group-hover:translate-y-0">
+                      <h3 className="w-[95%] text-lg sm:text-xl lg:text-30 leading-[1.25] font-normal text-white">
                         {article.title}
                       </h3>
 
-                      <p className="text-18 mt-[0.9vw] text-white/70 max-md:mt-[3vw]">
+                      <p className="text-xs sm:text-sm lg:text-18 mt-2 lg:mt-[0.8vw] text-white/75">
                         {article.date}
                       </p>
 
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
                         <HoverText
                           text="Read Article"
-                          href="#"
+                          href="#resources"
                           showLine
-                          className="text-22 tracking-tight text-white max-[1025px]:text-[3vw]"
-                          containerClassName="mt-[1.4vw] text-white max-md:mt-[5vw]"
+                          className="text-sm sm:text-base lg:text-22 tracking-tight text-white"
+                          containerClassName="mt-3 lg:mt-[1.2vw] text-white"
                         />
                       </div>
                     </div>

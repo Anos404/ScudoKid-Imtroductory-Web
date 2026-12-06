@@ -13,19 +13,23 @@ interface StepData {
 const STEPS: StepData[] = [
   {
     title: "QR & 6-Digit Pairing",
-    description: "Parent generates a linking code on the web portal. Child scans to bind device and start 45-second telemetry.",
+    description:
+      "Guardian generates a linking code on the web portal. Select a Child, Women's Safety, or Senior Care profile and scan to start 45-second telemetry.",
   },
   {
-    title: "Baseline Habit Learning",
-    description: "AI engine observes daily screen time, bedtime routines, and safe perimeter locations over 7 rolling days.",
+    title: "Baseline Routine & Habit Learning",
+    description:
+      "The AI engine learns daily screen habits, regular commute routes, and elderly activity routines over 7 rolling days.",
   },
   {
-    title: "Active Protection & Rules",
-    description: "Safe web filtering, bedtime limits, and geofence guards run silently without lagging the device.",
+    title: "Active Multi-Age Protection",
+    description:
+      "Safe commute corridors, senior wandering geo-fences, inactivity checks, and smart content filters run silently without draining battery.",
   },
   {
-    title: "Reward Habits & Peace of Mind",
-    description: "Children earn mini-games for keeping within limits; parents receive calm, triaged alerts only when it matters.",
+    title: "Instant SOS & Calm Peace of Mind",
+    description:
+      "One-tap SOS broadcasts live GPS & SMS in under 45 seconds, children earn habit rewards, and caregivers receive calm, triaged alerts.",
   },
 ];
 
@@ -40,7 +44,6 @@ export default function HowItWorks() {
     gsap.registerPlugin(ScrollTrigger);
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Fades for heading & lead paragraph
     [headingRef.current, paragraphRef.current, buttonRef.current].forEach((el) => {
       if (!el) return;
       gsap.fromTo(
@@ -83,7 +86,7 @@ export default function HowItWorks() {
 
     if (isReduced) {
       lines.forEach((l) => gsap.set(l, { strokeDasharray: "none", strokeDashoffset: 0 }));
-      dots.forEach((d) => gsap.set(d, { fill: accent, attr: { cy: 150 } }));
+      dots.forEach((d) => gsap.set(d, { fill: accent, attr: { cy: 130 } }));
       blocks.forEach((b) => {
         gsap.set(b, { opacity: 1 });
         const t = b.querySelector(".step-title");
@@ -103,10 +106,10 @@ export default function HowItWorks() {
 
     lines.forEach((line, i) => {
       const dot = dots[i];
-      gsap.set(line, { strokeDasharray: 150, strokeDashoffset: 150 });
+      gsap.set(line, { strokeDasharray: 130, strokeDashoffset: 130 });
       if (i === 0 && dot) tl.to(dot, { fill: accent, duration: 0.1 });
       tl.to(line, { strokeDashoffset: 0, ease: "none" });
-      if (dot) tl.fromTo(dot, { attr: { cy: 0 } }, { attr: { cy: 150 }, ease: "none" }, "<");
+      if (dot) tl.fromTo(dot, { attr: { cy: 0 } }, { attr: { cy: 130 }, ease: "none" }, "<");
       if (i > 0 && dot) tl.to(dot, { fill: accent, duration: 0.1 }, "<0.1");
     });
 
@@ -128,55 +131,57 @@ export default function HowItWorks() {
       ref={sectionRef}
       className="kyntra-container relative w-full bg-white dark:bg-[#070F0F] text-black dark:text-white transition-colors duration-500"
     >
-      <div className="mx-auto flex max-w-400 flex-col gap-[2vw] max-[1025px]:gap-[8vw] text-center">
+      <div className="mx-auto flex max-w-400 flex-col gap-5 lg:gap-[2vw] text-center">
         <h2
           ref={headingRef}
-          className="font-heading leading-[1.15] font-normal tracking-[-0.02em] max-[1025px]:text-[6vw] max-md:text-[8vw] text-black dark:text-white opacity-0"
+          className="font-heading leading-[1.15] font-normal tracking-[-0.02em] text-black dark:text-white opacity-0"
         >
-          How ScudoKid Works
+          How Scudo Works
         </h2>
 
         <p
           ref={paragraphRef}
-          className="text-24 mx-auto tracking-wide w-[60vw] leading-[1.6] text-black/80 dark:text-slate-300 max-[1025px]:max-w-full max-[1025px]:w-full opacity-0"
+          className="text-24 mx-auto tracking-wide max-w-3xl leading-[1.6] text-black/80 dark:text-slate-300 opacity-0"
         >
-          ScudoKid makes child protection proactive and seamless in four simple steps—from rapid device pairing to positive reinforcement and fatigue-free alerts.
+          Scudo makes protection for children, women, and elderly family members proactive and seamless in four simple steps—from rapid pairing to intelligent alerts.
         </p>
       </div>
 
-      <div className="relative mx-auto mt-[5vw] max-[1025px]:mt-[5vh] flex w-full flex-col items-center">
+      <div className="relative mx-auto mt-10 lg:mt-[4vw] flex w-full max-w-3xl flex-col items-center">
         {STEPS.map((step, idx) => (
           <div
             key={step.title}
             ref={(el) => {
               if (el) stepRefs.current[idx] = el;
             }}
-            className="flex mb-[2vw] w-full flex-col items-center"
+            className="flex mb-4 lg:mb-[1.5vw] w-full flex-col items-center"
           >
-            <svg width="20" height="150" className="overflow-visible">
-              <line x1="10" y1="0" x2="10" y2="150" stroke="#D1D5DB" className="dark:stroke-white/20" strokeWidth="1" />
-              <line x1="10" y1="0" x2="10" y2="150" stroke="#2D8B8B" strokeWidth="1" />
-              <circle cx="10" cy="0" r="6" fill="#f8f8f8" className="dark:fill-[#070F0F]" stroke="#2D8B8B" strokeWidth="1" />
+            <svg width="20" height="130" className="overflow-visible h-24 sm:h-[130px]">
+              <line x1="10" y1="0" x2="10" y2="130" stroke="#D1D5DB" className="dark:stroke-white/20" strokeWidth="1.5" />
+              <line x1="10" y1="0" x2="10" y2="130" stroke="#2D8B8B" strokeWidth="1.5" />
+              <circle cx="10" cy="0" r="6" fill="#f8f8f8" className="dark:fill-[#070F0F]" stroke="#2D8B8B" strokeWidth="1.5" />
             </svg>
 
-            <div className="step-block mt-[2vw] mb-[1vw] max-[1025px]:mt-[6vw] max-[1025px]:mb-[4vw] space-y-[1vw] text-center max-[1025px]:space-y-[1vh]">
-              <h3 className="step-title font-heading text-[1.65vw] font-normal max-md:text-[6vw] text-black dark:text-white">
+            <div className="step-block mt-5 mb-3 space-y-2.5 text-center px-2">
+              <h3 className="step-title font-heading text-2xl sm:text-3xl lg:text-[1.75vw] font-normal text-black dark:text-white">
                 {step.title}
               </h3>
-              <p className="text-22 text-[#333333] dark:text-slate-300">{step.description}</p>
+              <p className="text-22 max-w-xl mx-auto text-[#333333] dark:text-slate-300 leading-relaxed">
+                {step.description}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
-      <div ref={buttonRef} className="mt-[4vw] flex justify-center opacity-0">
+      <div ref={buttonRef} className="mt-10 lg:mt-[3vw] flex justify-center opacity-0">
         <HoverText
           text="Explore Ecosystem"
           href="#features"
           showArrow
-          className="font-body text-22 tracking-tight max-md:text-[3.5vw] text-white"
+          className="font-body text-base lg:text-22 tracking-tight text-white"
           arrowClassName="text-white"
-          containerClassName="rounded-full px-[2.5vw] py-[1vw] text-white max-md:px-[6vw] max-md:py-[3vw] bg-[#2D8B8B]"
+          containerClassName="rounded-full px-8 py-3.5 lg:px-[2.5vw] lg:py-[1vw] text-white bg-[#2D8B8B]"
         />
       </div>
     </section>

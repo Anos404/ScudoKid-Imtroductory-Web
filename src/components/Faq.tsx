@@ -13,39 +13,40 @@ interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "What makes ScudoKid different from Google Family Link, Bark, and Qustodio?",
+    question: "How is Scudo built for overall safety instead of child safety alone?",
     answers: [
-      "Unlike existing solutions that rely on blunt, punishment-only lockdowns or generate excessive false alarms, ScudoKid is built on an AI-driven, non-punitive philosophy that combines behavioral risk scoring (Low/Med/High) with quantified digital addiction detection (0–100).",
-      "ScudoKid also features integrated WebRTC family calls, in-app reward mini-games for healthy habits, and is specifically optimized to democratize child safety for families in developing regions.",
+      "Scudo evolved from child digital protection into a complete multi-generational safety ecosystem serving children, women, and elderly (old age) family members inside one unified mobile app and Guardian Web Portal.",
+      "Families can configure Child Safety profiles (digital wellness, addiction scoring, safe web filtering, and habit rewards), Women's Safety profiles (safe commute corridors, late-night route anomaly alerts, and one-tap silent or audible SOS), and Old Age Care profiles (inactivity anomaly detection, wandering geo-fences, and one-tap caregiver calling).",
     ],
   },
   {
     id: "faq-2",
-    question: "How does the AI Behavior Analysis & Addiction Detection work?",
+    question: "How does Scudo protect women during daily commutes and solo travel?",
     answers: [
-      "Every 45–60 seconds, the child device streams lightweight telemetry including night-time usage ratio, session frequency, average session duration, and app-switch velocity.",
-      "Our AI microservice executes an Isolation Forest classifier trained on a 7-day rolling baseline to detect deviations greater than 2σ (e.g. an unexpected 6-hour screen spike) and computes a 0–100 addiction score.",
+      "Women can enable Safe Commute Corridors on interactive maps and arm one-tap silent or audible SOS triggers. If a commute is delayed or a user steps off-route, Scudo notifies trusted contacts with live GPS coordinates.",
+      "In an emergency, tapping SOS broadcasts live location, activates an optional deterrent siren, opens encrypted WebRTC audio/video support, and sends fallback Twilio SMS alerts within 45 seconds.",
     ],
   },
   {
     id: "faq-3",
-    question: "How does ScudoKid solve parental alert fatigue?",
+    question: "What features does Scudo offer for old age and elderly safety?",
     answers: [
-      "ScudoKid implements a smart 3-tier event classification: Informational events (such as category updates or routine check-ins) are logged to the dashboard with no push alert; Warning events trigger an in-app banner; and Critical events (like SOS or explicit threats) activate Twilio SMS and siren push alerts immediately.",
+      "For senior loved ones, Scudo's Isolation Forest ML monitors normal daily phone activity and routines over a 7-day rolling baseline. Prolonged inactivity or unusual lack of movement automatically flags caregivers without intrusive cameras.",
+      "Caregivers can also set gentle home/neighborhood wandering geo-fences and provide seniors with an accessible, large-button one-tap SOS and family calling interface.",
     ],
   },
   {
     id: "faq-4",
-    question: "How does the Emergency SOS button work?",
+    question: "How does Scudo solve parental & caregiver alert fatigue?",
     answers: [
-      "In genuine distress, the child taps the center SOS button. Within 45 seconds, high-precision GPS coordinates, an instant high-priority push notification, and an SMS via Twilio are broadcast to all registered parents alongside an audible in-app siren.",
+      "Scudo implements a smart 3-tier event classification: Informational events (routine check-ins or habit milestones) are logged silently to the dashboard; Warning events (commute delays or geofence exits) trigger a push banner; and Critical events (SOS triggers or prolonged senior inactivity) activate instant Twilio SMS and siren alerts.",
     ],
   },
   {
     id: "faq-5",
-    question: "What technology stack powers the ScudoKid ecosystem?",
+    question: "What technology stack powers the Scudo ecosystem?",
     answers: [
-      "ScudoKid is built as a 3-tier distributed client-server ecosystem: Next.js/React with Tailwind CSS and ShadCN UI for the web portals, Android (Kotlin / React Native) with Firebase SDK for the child mobile app, Node.js/Express with TypeORM and PostgreSQL/Redis for the backend, and Python (TensorFlow, Scikit-learn, Gemma/Gemini) for the AI engine.",
+      "Scudo is built as a 3-tier distributed client-server ecosystem: Next.js/React with Tailwind CSS for the Guardian Web Portal, Android (Kotlin / React Native) with Firebase SDK for the mobile app, Node.js/Express with TypeORM and PostgreSQL/Redis for the backend, and Python (TensorFlow, Scikit-learn, Gemini/Gemma) for the AI engine.",
     ],
   },
 ];
@@ -86,7 +87,6 @@ export default function Faq() {
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dur = isReduced ? 0 : 0.45;
 
-    // Animate closing of currently open
     if (openId && regionRefs.current[openId]) {
       const region = regionRefs.current[openId]!;
       gsap.killTweensOf(region);
@@ -100,7 +100,6 @@ export default function Faq() {
       });
     }
 
-    // Animate opening of target
     if (!isCurrentlyOpen && regionRefs.current[id]) {
       const region = regionRefs.current[id]!;
       gsap.killTweensOf(region);
@@ -126,7 +125,7 @@ export default function Faq() {
       <div className="mx-auto max-w-400">
         <h2
           ref={headingRef}
-          className="font-heading mb-[4vw] leading-[1.15] font-normal tracking-[-0.02em] max-[1025px]:mb-[8vw] max-[1025px]:text-[6vw] max-md:text-[8vw] text-black dark:text-white opacity-0"
+          className="font-heading mb-8 md:mb-12 leading-[1.15] font-normal tracking-[-0.02em] text-black dark:text-white opacity-0"
         >
           Frequently Asked Questions
         </h2>
@@ -148,9 +147,9 @@ export default function Faq() {
                   toggleItem(item.id);
                 }
               }}
-              className="cursor-pointer group relative rounded-lg transition-[padding,color] duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] aria-expanded:py-3 has-[+[aria-expanded=true]]:[&_[data-line-draw]]:opacity-0 max-md:rounded-[4.5vw]"
+              className="cursor-pointer group relative rounded-2xl lg:rounded-lg transition-[padding,color] duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] aria-expanded:py-2 sm:aria-expanded:py-3"
             >
-              {/* Expanding Blue Background Pill */}
+              {/* Expanding Teal Background Pill */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
@@ -165,14 +164,14 @@ export default function Faq() {
               {/* Separator line */}
               <div
                 data-line-draw="true"
-                className={`absolute right-[1.3vw] bottom-0 left-[1.3vw] z-2 h-px bg-black dark:bg-white/15 transition-opacity duration-300 max-md:right-0 max-md:left-0 ${
+                className={`absolute inset-x-2 sm:inset-x-4 bottom-0 z-[2] h-px bg-black/20 dark:bg-white/15 transition-opacity duration-300 ${
                   isOpen ? "opacity-0" : "opacity-100"
                 }`}
               />
 
               {/* Question Row */}
               <div
-                className={`flex w-full items-center justify-between gap-6 relative z-2 font-heading font-normal transition-colors duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] gap-[2vw] pl-6 text-[1.65vw] max-[1025px]:text-[5vw] max-md:text-[6vw]! py-[1.6vw] pr-[1.4vw] text-left max-md:py-[5vw] max-md:pr-[5vw] max-md:pl-[5vw] max-[1025px]:py-[3vw] max-[1025px]:pr-[3vw] max-[1025px]:pl-[3vw] ${
+                className={`flex w-full items-center justify-between gap-4 sm:gap-6 relative z-[2] font-heading font-normal transition-colors duration-500 ease-[cubic-bezier(0.215,0.61,0.355,1)] px-4 sm:px-6 py-4 sm:py-5 lg:py-[1.5vw] text-lg sm:text-xl lg:text-[1.6vw] text-left ${
                   isOpen ? "text-white" : "text-black dark:text-white"
                 }`}
               >
@@ -183,7 +182,7 @@ export default function Faq() {
                 <div className="shrink-0">
                   <div
                     data-open={isOpen ? "" : undefined}
-                    className={`flex h-[2.4vw] w-[2.4vw] items-center justify-center rounded-full transition-colors duration-500 max-md:h-[9vw] max-md:w-[9vw] max-[1025px]:h-[6vw] max-[1025px]:w-[6vw] ${
+                    className={`flex size-9 sm:size-10 lg:size-[2.4vw] lg:min-w-[36px] lg:min-h-[36px] items-center justify-center rounded-full transition-colors duration-500 ${
                       isOpen
                         ? "bg-white text-[#2D8B8B]"
                         : "bg-[#2D8B8B] text-white"
@@ -216,16 +215,12 @@ export default function Faq() {
                   height: isOpen ? "auto" : "0px",
                   overflow: isOpen ? "visible" : "hidden",
                 }}
-                className="relative z-2"
+                className="relative z-[2]"
               >
-                <div className="w-[70%] pl-7 space-y-[1vw] pr-[2vw] pb-[1.8vw] text-22 leading-[1.6] font-normal text-white/90 max-md:w-[90%] max-md:space-y-[4vw] max-md:pr-[6vw] max-md:pb-[6vw] max-md:pl-[5vw] max-md:text-[4vw] max-[1025px]:w-[90%] max-[1025px]:pr-[4vw] max-[1025px]:pb-[3vw] max-[1025px]:pl-[3vw] max-[1025px]:text-[2.7vw]">
-                  <div>
-                    {item.answers.map((ans, aIdx) => (
-                      <p key={aIdx} className={aIdx > 0 ? "mt-2" : ""}>
-                        {ans}
-                      </p>
-                    ))}
-                  </div>
+                <div className="w-full lg:w-[75%] px-4 sm:px-6 pb-5 sm:pb-6 text-sm sm:text-base lg:text-22 leading-[1.6] font-normal text-white/95 space-y-3">
+                  {item.answers.map((ans, aIdx) => (
+                    <p key={aIdx}>{ans}</p>
+                  ))}
                 </div>
               </div>
             </div>

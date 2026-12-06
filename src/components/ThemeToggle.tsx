@@ -27,7 +27,7 @@ export default function ThemeToggle({
     return (
       <aside
         aria-label="Theme switch"
-        className="fixed bottom-6 right-6 z-50 flex items-center select-none"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center select-none"
       >
         <button
           type="button"
@@ -110,10 +110,10 @@ export default function ThemeToggle({
           : "bg-white/90 border-white/30 text-amber-500 hover:bg-white hover:border-white hover:shadow-md shadow-sm"
       } ${className}`}
     >
-      <div className="relative size-4.5 shrink-0 flex items-center justify-center pointer-events-none">
+      <div className="relative size-[18px] shrink-0 flex items-center justify-center pointer-events-none">
         {/* Sun */}
         <svg
-          className={`size-4.5 text-amber-500 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] absolute ${
+          className={`size-[18px] text-amber-500 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] absolute ${
             isDark
               ? "rotate-90 scale-0 opacity-0"
               : "rotate-0 scale-100 opacity-100"
@@ -139,7 +139,7 @@ export default function ThemeToggle({
 
         {/* Moon */}
         <svg
-          className={`size-4.5 text-[#34D399] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] absolute ${
+          className={`size-[18px] text-[#34D399] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] absolute ${
             isDark
               ? "rotate-0 scale-100 opacity-100"
               : "-rotate-90 scale-0 opacity-0"

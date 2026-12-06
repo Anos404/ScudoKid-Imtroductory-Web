@@ -21,7 +21,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let initialTheme: Theme = "light";
     try {
-      const stored = localStorage.getItem("scudokid-theme") as Theme | null;
+      const stored = localStorage.getItem("scudo-theme") as Theme | null;
       if (stored === "dark" || stored === "light") {
         initialTheme = stored;
       } else if (document.documentElement.classList.contains("dark")) {
@@ -46,7 +46,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     // Cross-tab sync
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === "scudokid-theme" && (e.newValue === "light" || e.newValue === "dark")) {
+      if (e.key === "scudo-theme" && (e.newValue === "light" || e.newValue === "dark")) {
         const syncdTheme = e.newValue as Theme;
         setThemeState(syncdTheme);
         if (syncdTheme === "dark") {
@@ -76,7 +76,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.style.colorScheme = "light";
     }
     try {
-      localStorage.setItem("scudokid-theme", newTheme);
+      localStorage.setItem("scudo-theme", newTheme);
     } catch {
       // Ignore localStorage errors
     }
@@ -94,7 +94,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         root.style.colorScheme = "light";
       }
       try {
-        localStorage.setItem("scudokid-theme", next);
+        localStorage.setItem("scudo-theme", next);
       } catch {
         // Ignore localStorage errors
       }
