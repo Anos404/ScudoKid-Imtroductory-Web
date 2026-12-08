@@ -167,24 +167,26 @@ export default function Hero() {
 
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
-              <div ref={storeGoogleRef} className="opacity-0">
+              <div ref={storeGoogleRef} className="w-full sm:w-auto opacity-0">
                 <StoreButton
                   store="apk"
                   variant="primary"
                   href="#download-apk"
-                  className="justify-center sm:justify-start"
+                  className="w-full sm:w-auto justify-center sm:justify-start"
                   onClick={(e) => {
                     e.preventDefault();
                   }}
                 />
               </div>
 
-              <div ref={storeAppleRef} className="opacity-0">
+              <div ref={storeAppleRef} className="w-full sm:w-auto opacity-0">
                 <StoreButton
                   store="web"
                   variant="light"
-                  href="#ecosystem"
-                  className="justify-center sm:justify-start"
+                  href="https://guardian-portal-lovat.vercel.app/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto justify-center sm:justify-start"
                 />
               </div>
             </div>

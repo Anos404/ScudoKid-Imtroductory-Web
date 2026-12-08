@@ -191,7 +191,7 @@ export default function Header() {
             onClick={(e) => {
               e.preventDefault();
             }}
-            className="flex items-center gap-2 rounded-full bg-[#2D8B8B] hover:bg-[#206E6E] px-4 py-2 text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+            className="flex h-9 items-center gap-2 rounded-full bg-[#2D8B8B] hover:bg-[#206E6E] px-4 text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap"
           >
             <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -203,12 +203,13 @@ export default function Header() {
 
           <HoverText
             text="Guardian Portal"
-            href="#cta"
-            onClick={(e) => scrollToHash(e, "#cta")}
+            href="https://guardian-portal-lovat.vercel.app/login"
+            target="_blank"
+            rel="noopener noreferrer"
             showArrow
             className="font-body text-sm tracking-tight text-black dark:text-white"
             arrowClassName="text-black dark:text-white"
-            containerClassName="rounded-full bg-white dark:bg-[#102020] dark:border dark:border-emerald-500/30 px-4 py-2 text-black dark:text-white"
+            containerClassName="h-9 rounded-full bg-white dark:bg-[#102020] dark:border dark:border-emerald-500/30 px-4 text-black dark:text-white"
           />
         </div>
 
@@ -295,8 +296,9 @@ export default function Header() {
                 if (el) rowsRef.current[navLinks.length] = el as unknown as HTMLAnchorElement;
               }}
               text="Launch Guardian Portal"
-              href="#cta"
-              onClick={(e) => scrollToHash(e, "#cta")}
+              href="https://guardian-portal-lovat.vercel.app/login"
+              target="_blank"
+              rel="noopener noreferrer"
               showArrow
               className="font-body text-base font-semibold text-black"
               arrowClassName="text-black"

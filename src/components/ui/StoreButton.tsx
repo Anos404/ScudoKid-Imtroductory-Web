@@ -9,6 +9,8 @@ interface StoreButtonProps {
   href?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   className?: string;
+  target?: string;
+  rel?: string;
 }
 
 export default function StoreButton({
@@ -18,6 +20,8 @@ export default function StoreButton({
   href = "#",
   onClick,
   className = "",
+  target,
+  rel,
 }: StoreButtonProps) {
   const isPrimary = variant === "primary";
 
@@ -149,6 +153,8 @@ export default function StoreButton({
       aria-label={`${getMainText()} - ${getSubtext()}`}
       href={href}
       onClick={onClick}
+      target={target}
+      rel={rel}
       className={`group flex items-center gap-3.5 rounded-full border px-5 py-3 transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] w-auto shrink-0 select-none cursor-pointer ${colorClasses} ${className}`}
     >
       <div className="flex shrink-0 items-center justify-center">

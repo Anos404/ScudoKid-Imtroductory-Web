@@ -220,7 +220,17 @@ export default function ApkDownloadModal({ isOpen, onClose }: ApkDownloadModalPr
 
         {/* Modal Footer */}
         <div className="bg-gray-50 dark:bg-[#070F0F] p-4 border-t border-gray-100 dark:border-white/10 flex items-center justify-between text-xs text-gray-500 dark:text-slate-400">
-          <span>Need help pairing? Visit the Guardian Portal</span>
+          <span>
+            Need help pairing?{" "}
+            <a
+              href="https://guardian-portal-lovat.vercel.app/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#2D8B8B] dark:text-emerald-400 hover:underline"
+            >
+              Visit the Guardian Portal
+            </a>
+          </span>
           <button
             onClick={onClose}
             className="rounded-full px-4 py-1.5 bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 text-gray-800 dark:text-white font-semibold transition-colors"

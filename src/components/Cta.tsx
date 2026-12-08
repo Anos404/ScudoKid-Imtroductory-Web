@@ -88,7 +88,9 @@ export default function Cta() {
           </button>
 
           <a
-            href="#ecosystem"
+            href="https://guardian-portal-lovat.vercel.app/login"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white dark:bg-[#0E1A1A] hover:bg-gray-100 dark:hover:bg-[#132424] border border-gray-300 dark:border-white/15 px-8 py-4 text-base font-bold text-gray-800 dark:text-white shadow-sm transition-all"
           >
             <svg className="size-5 shrink-0 text-[#2D8B8B] dark:text-[#34D399]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

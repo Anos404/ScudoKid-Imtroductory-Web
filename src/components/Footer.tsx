@@ -11,7 +11,7 @@ export default function Footer() {
   const elementsRef = useRef<HTMLDivElement[]>([]);
 
   const services = [
-    { label: "Guardian Web Portal", href: "#ecosystem" },
+    { label: "Guardian Web Portal", href: "https://guardian-portal-lovat.vercel.app/login", isExternal: true },
     { label: "Scudo Mobile App (APK)", href: "#download-apk", isApk: true },
     { label: "Competitive Comparison", href: "/compare" },
     { label: "Women's Safety & SOS", href: "#features" },
@@ -127,7 +127,9 @@ export default function Footer() {
               <StoreButton
                 store="web"
                 variant="light"
-                href="#ecosystem"
+                href="https://guardian-portal-lovat.vercel.app/login"
+                target="_blank"
+                rel="noopener noreferrer"
               />
             </div>
           </div>
@@ -164,6 +166,8 @@ export default function Footer() {
                     <HoverText
                       text={item.label}
                       href={item.href}
+                      target={item.isExternal ? "_blank" : undefined}
+                      rel={item.isExternal ? "noopener noreferrer" : undefined}
                       onClick={(e) => {
                         if (item.isApk) {
                           e.preventDefault();

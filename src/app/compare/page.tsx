@@ -398,6 +398,18 @@ export default function ComparePage() {
             >
               Back to Overview
             </Link>
+            <a
+              href="https://guardian-portal-lovat.vercel.app/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2D8B8B] hover:bg-[#206E6E] px-6 py-3 text-sm font-bold text-white shadow-md transition-all active:scale-95"
+            >
+              Guardian Portal
+              <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
           </div>
         </section>
       </main>
